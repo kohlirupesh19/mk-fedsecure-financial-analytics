@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="561.24pt" height="236.16pt" viewBox="0 0 561.24 236.16" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-25T17:29:00.594573</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 236.16 
+L 561.24 236.16 
+L 561.24 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 11.6px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #1b365d" x="280.62" y="26.0496" transform="rotate(-0 280.62 26.0496)">Threshold Multiparty CKKS Protocol Workflow (OpenFHE)</text>
+   </g>
+   <g id="patch_2">
+    <path d="M 26.88624 175.51584 
+L 105.08436 175.51584 
+Q 113.28696 175.51584 113.28696 172.18944 
+L 113.28696 66.18816 
+Q 113.28696 62.86176 105.08436 62.86176 
+L 26.88624 62.86176 
+Q 18.68364 62.86176 18.68364 66.18816 
+L 18.68364 172.18944 
+Q 18.68364 175.51584 26.88624 175.51584 
+z
+" clip-path="url(#p85b2fd1c58)" style="fill: #f1f5f9; stroke: #475569; stroke-width: 1.25; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 133.52004 175.51584 
+L 211.71816 175.51584 
+Q 219.92076 175.51584 219.92076 172.18944 
+L 219.92076 66.18816 
+Q 219.92076 62.86176 211.71816 62.86176 
+L 133.52004 62.86176 
+Q 125.31744 62.86176 125.31744 66.18816 
+L 125.31744 172.18944 
+Q 125.31744 175.51584 133.52004 175.51584 
+z
+" clip-path="url(#p85b2fd1c58)" style="fill: #eff6ff; stroke: #1b365d; stroke-width: 1.25; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 240.15384 175.51584 
+L 318.35196 175.51584 
+Q 326.55456 175.51584 326.55456 172.18944 
+L 326.55456 66.18816 
+Q 326.55456 62.86176 318.35196 62.86176 
+L 240.15384 62.86176 
+Q 231.95124 62.86176 231.95124 66.18816 
+L 231.95124 172.18944 
+Q 231.95124 175.51584 240.15384 175.51584 
+z
+" clip-path="url(#p85b2fd1c58)" style="fill: #f0fdfa; stroke: #0f766e; stroke-width: 1.25; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 346.78764 175.51584 
+L 424.98576 175.51584 
+Q 433.18836 175.51584 433.18836 172.18944 
+L 433.18836 66.18816 
+Q 433.18836 62.86176 424.98576 62.86176 
+L 346.78764 62.86176 
+Q 338.58504 62.86176 338.58504 66.18816 
+L 338.58504 172.18944 
+Q 338.58504 175.51584 346.78764 175.51584 
+z
+" clip-path="url(#p85b2fd1c58)" style="fill: #fffbeb; stroke: #b45309; stroke-width: 1.25; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 453.42144 175.51584 
+L 531.61956 175.51584 
+Q 539.82216 175.51584 539.82216 172.18944 
+L 539.82216 66.18816 
+Q 539.82216 62.86176 531.61956 62.86176 
+L 453.42144 62.86176 
+Q 445.21884 62.86176 445.21884 66.18816 
+L 445.21884 172.18944 
+Q 445.21884 175.51584 453.42144 175.51584 
+z
+" clip-path="url(#p85b2fd1c58)" style="fill: #eef2ff; stroke: #3730a3; stroke-width: 1.25; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 7.6px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #475569" x="280.62" y="210.1104" transform="rotate(-0 280.62 210.1104)">Threshold Multiparty RLWE (Mouchet et al., 2021) — distinct from dynamic-key CDKS multi-key ciphertext evaluation.</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 8.4px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #0f172a" transform="translate(45.539831 91.936411)">1. CRS &amp;</text>
+    <text style="font-weight: 700; font-size: 8.4px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #0f172a" transform="translate(47.454769 102.018052)">Context</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 6.9px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #334155" transform="translate(35.100792 127.803169)">ringDim = 16,384</text>
+    <text style="font-size: 6.9px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #334155" transform="translate(40.226738 137.303606)">scale = 50 bits</text>
+    <text style="font-size: 6.9px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #334155" transform="translate(48.664144 145.467169)">depth = 1</text>
+    <text style="font-size: 6.9px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #334155" transform="translate(34.023206 154.203216)">HEStd_128_classic</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 8.4px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #0f172a" transform="translate(141.925631 91.936739)">2. Multiparty</text>
+    <text style="font-weight: 700; font-size: 8.4px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #0f172a" transform="translate(154.565663 102.01838)">KeyGen</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 6.9px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #334155" transform="translate(143.659045 132.123216)">Chain sk_1..sk_N</text>
+    <text style="font-size: 6.9px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #334155" transform="translate(142.387397 141.719606)">No trusted dealer</text>
+    <text style="font-size: 6.9px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #334155" transform="translate(144.476803 149.787216)">Joint pk = Σ pk_i</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 8.4px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #0f172a" transform="translate(248.402588 91.936739)">3. Local Pack</text>
+    <text style="font-weight: 700; font-size: 8.4px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #0f172a" transform="translate(255.956681 102.01838)">&amp; Encrypt</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 6.9px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #334155" transform="translate(254.652244 132.123216)">Pack Δw_i into</text>
+    <text style="font-size: 6.9px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #334155" transform="translate(255.177291 141.367598)">4×8,192 slots</text>
+    <text style="font-size: 6.9px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #334155" transform="translate(245.502736 149.787216)">ct_i = Enc_pk(Δw_i)</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 8.4px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #0f172a" transform="translate(346.985513 91.936411)">4. Homomorphic</text>
+    <text style="font-weight: 700; font-size: 8.4px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #0f172a" transform="translate(356.540513 102.018708)">Aggregation</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 6.9px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #334155" transform="translate(370.430161 131.924302)">ct_agg =</text>
+    <text style="font-size: 6.9px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #334155" transform="translate(352.150013 140.955216)">Σ EvalMult(ct_i, p_i)</text>
+    <text style="font-size: 6.9px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #334155" transform="translate(362.874661 150.145692)">(Coordinator)</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 8.4px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #0f172a" transform="translate(462.944625 91.936411)">5. Threshold</text>
+    <text style="font-weight: 700; font-size: 8.4px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #0f172a" transform="translate(466.557281 102.018708)">Decryption</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 6.9px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #334155" transform="translate(458.454984 132.887606)">Lead + Main shares</text>
+    <text style="font-size: 6.9px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #334155" transform="translate(465.635836 141.051169)">(noise flooding)</text>
+    <text style="font-size: 6.9px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #334155" transform="translate(465.114023 149.883169)">DecryptFusion()</text>
+   </g>
+   <g id="patch_7">
+    <path d="M 113.28696 119.1888 
+Q 119.3022 119.1888 123.752192 119.1888 
+" clip-path="url(#p85b2fd1c58)" style="fill: none; stroke: #1b365d; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 119.352192 116.9888 
+L 123.752192 119.1888 
+L 119.352192 121.3888 
+z
+" clip-path="url(#p85b2fd1c58)" style="fill: #1b365d; stroke: #1b365d; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 219.92076 119.1888 
+Q 225.936 119.1888 230.385992 119.1888 
+" clip-path="url(#p85b2fd1c58)" style="fill: none; stroke: #1b365d; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 225.985992 116.9888 
+L 230.385992 119.1888 
+L 225.985992 121.3888 
+z
+" clip-path="url(#p85b2fd1c58)" style="fill: #1b365d; stroke: #1b365d; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 326.55456 119.1888 
+Q 332.5698 119.1888 337.019792 119.1888 
+" clip-path="url(#p85b2fd1c58)" style="fill: none; stroke: #1b365d; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 332.619792 116.9888 
+L 337.019792 119.1888 
+L 332.619792 121.3888 
+z
+" clip-path="url(#p85b2fd1c58)" style="fill: #1b365d; stroke: #1b365d; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 433.18836 119.1888 
+Q 439.2036 119.1888 443.653592 119.1888 
+" clip-path="url(#p85b2fd1c58)" style="fill: none; stroke: #1b365d; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 439.253592 116.9888 
+L 443.653592 119.1888 
+L 439.253592 121.3888 
+z
+" clip-path="url(#p85b2fd1c58)" style="fill: #1b365d; stroke: #1b365d; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p85b2fd1c58">
+   <rect x="7.2" y="7.2" width="546.84" height="221.76"/>
+  </clipPath>
+ </defs>
+</svg>
