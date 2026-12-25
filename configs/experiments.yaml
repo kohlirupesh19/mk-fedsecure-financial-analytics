@@ -1,0 +1,26 @@
+# Master Experiment Matrix
+dataset:
+  name: "ULB European Credit Card Fraud Detection (OpenML ID 1597)"
+  source_url: "https://www.openml.org/data/v1/download/1673544/creditcard.arff"
+  original_rows: 284807
+  target_rows: 180000
+  target_column: "Class"
+
+experiments:
+  run_classical_baselines: true
+  run_deep_baselines: true
+  run_centralised: true
+  run_local_only: true
+  run_fedavg: true
+  run_fedprox: true
+  run_scaffold: true
+  run_secagg: true
+  run_single_key_he: true
+  run_multi_key_he: true
+  run_mk_fedsecure: true
+  run_non_iid: true
+  run_client_dropout: true
+  run_scalability: true
+  run_privacy_attacks: true
+  run_crypto_sensitivity: true
+  run_ablation: true

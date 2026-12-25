@@ -1,0 +1,39 @@
+{
+  "mia": {
+    "Centralised_AR-FIN": {
+      "mia_auc": 0.40690376,
+      "mia_adv": 0.18619248,
+      "mia_bal_acc": 0.4173
+    },
+    "FedAvg_Plain": {
+      "mia_auc": 0.61876748,
+      "mia_adv": 0.23753496000000007,
+      "mia_bal_acc": 0.5916,
+      "test_pr_auc": 0.7809699943907047
+    },
+    "MK-FedSecure": {
+      "mia_auc": 0.70344588,
+      "mia_adv": 0.40689175999999994,
+      "mia_bal_acc": 0.6736,
+      "test_pr_auc": 0.8090120414119782
+    },
+    "MK-FedSecure_DP0.02": {
+      "mia_auc": 0.7639636000000001,
+      "mia_adv": 0.5279272000000002,
+      "mia_bal_acc": 0.7032,
+      "test_pr_auc": 0.8040371481873381
+    },
+    "MK-FedSecure_DP0.05": {
+      "mia_auc": 0.72433836,
+      "mia_adv": 0.4486767199999999,
+      "mia_bal_acc": 0.6846,
+      "test_pr_auc": 0.7616479988145405
+    }
+  },
+  "update_leakage": {
+    "FedAvg_coordinator_raw_cos": 1.0,
+    "MK_FedSecure_single_sk_decrypt_err": 1e+30,
+    "MK_FedSecure_post_agg_client_cosine": 0.3547628839374463,
+    "MK_FedSecure_coordinator_view": "Ciphertext only (no secret key share held)"
+  }
+}

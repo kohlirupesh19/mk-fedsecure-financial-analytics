@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Large raw/processed data files (document download instructions in README)
+data/raw/*.arff
+data/raw/*.csv
+data/processed/*.parquet
+data/processed/*.npz
+data/partitions/*.npz
+
+# Cryptographic secret keys & temporary buffers (NEVER commit secret keys)
+*.sk
+*.key
+*.pem
+tmp_keys/
+tmp_crypto/
+
+# Build artifacts
+src/cpp/build/
+*.o
+*.dylib
+*.so
+src/cpp/mkhe_ckks_engine
+
+# LaTeX aux files
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.bbl
+paper/*.blg
+paper/*.toc
+paper/*.fls
+paper/*.fdb_latexmk
+
+# OS files
+.DS_Store

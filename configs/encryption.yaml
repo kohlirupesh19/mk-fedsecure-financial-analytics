@@ -1,0 +1,26 @@
+# Cryptographic Configuration for OpenFHE Threshold Multiparty CKKS
+scheme: CKKS_MULTIPARTY
+protocol_description: >
+  Threshold Multiparty CKKS (Asharov et al., 2012; Mouchet et al., 2021)
+  implemented using OpenFHE C++ library with NOISE_FLOODING_MULTIPARTY mode.
+  Distinct from arbitrary dynamic-key CDKS multi-key evaluation.
+
+security:
+  level: HEStd_128_classic
+  multiparty_mode: NOISE_FLOODING_MULTIPARTY
+  key_switch_technique: HYBRID
+  secret_key_dist: UNIFORM_TERNARY
+
+parameters:
+  default:
+    ring_dim: 16384
+    batch_size: 8192
+    scaling_mod_size: 50
+    first_mod_size: 60
+    multiplicative_depth: 1
+    scaling_technique: FLEXIBLEAUTO
+  sensitivity_sweep:
+    - {ring_dim: 8192, scaling_mod_size: 40, first_mod_size: 50, multiplicative_depth: 1, security: HEStd_128_classic}
+    - {ring_dim: 16384, scaling_mod_size: 50, first_mod_size: 60, multiplicative_depth: 1, security: HEStd_128_classic}
+    - {ring_dim: 16384, scaling_mod_size: 50, first_mod_size: 60, multiplicative_depth: 2, security: HEStd_128_classic}
+    - {ring_dim: 32768, scaling_mod_size: 59, first_mod_size: 60, multiplicative_depth: 1, security: HEStd_128_classic}

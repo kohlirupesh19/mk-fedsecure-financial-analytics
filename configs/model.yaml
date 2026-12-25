@@ -1,0 +1,33 @@
+# MK-FedSecure Experiment Configuration
+model:
+  name: ar_fin
+  input_dim: 33
+  d_model: 64
+  n_res_blocks: 2
+  se_reduction: 4
+  latent_dim: 16
+  dropout: 0.2
+  anomaly_weight: 0.1
+  focal_gamma: 2.0
+  lr: 0.001
+  weight_decay: 0.0001
+  batch_size: 1024
+  local_epochs: 2
+
+baselines:
+  mlp:
+    hidden_dims: [128, 64]
+    dropout: 0.2
+  resmlp:
+    d_model: 64
+    n_blocks: 2
+    dropout: 0.2
+  ft_transformer:
+    d_token: 32
+    n_heads: 4
+    n_layers: 2
+    dropout: 0.1
+  autoencoder:
+    hidden_dim: 64
+    latent_dim: 16
+    dropout: 0.1

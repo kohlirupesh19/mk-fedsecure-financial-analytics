@@ -1,0 +1,72 @@
+{
+  "paired_bootstrap": {
+    "MK-FedSecure_vs_FedAvg_pr_auc": {
+      "mean_diff": 0.02758439770579836,
+      "ci_low": 0.0014644121625781686,
+      "ci_high": 0.06796784829487722,
+      "p_two_sided": 0.02
+    },
+    "MK-FedSecure_vs_FedAvg_roc_auc": {
+      "mean_diff": 0.005945246797423465,
+      "ci_low": -0.0142605124122458,
+      "ci_high": 0.026764085908663183,
+      "p_two_sided": 0.588
+    },
+    "MK-FedSecure_vs_FedProx_pr_auc": {
+      "mean_diff": -0.0008045223198627734,
+      "ci_low": -0.009936517706254273,
+      "ci_high": 0.007838816391590713,
+      "p_two_sided": 0.85
+    },
+    "MK-FedSecure_vs_FedProx_roc_auc": {
+      "mean_diff": 0.006283545632192227,
+      "ci_low": 0.0009332253745386016,
+      "ci_high": 0.014765913367590686,
+      "p_two_sided": 0.002
+    },
+    "MK-FedSecure_vs_Threshold-MK-CKKS_pr_auc": {
+      "mean_diff": 0.027584552818921578,
+      "ci_low": 0.0014643254627513481,
+      "ci_high": 0.06796784829487722,
+      "p_two_sided": 0.02
+    },
+    "MK-FedSecure_vs_Threshold-MK-CKKS_roc_auc": {
+      "mean_diff": 0.005943752261706594,
+      "ci_low": -0.01425248335383945,
+      "ci_high": 0.026763882355069674,
+      "p_two_sided": 0.588
+    },
+    "MK-FedSecure_vs_Centralised_AR-FIN_pr_auc": {
+      "mean_diff": -0.00395760297315704,
+      "ci_low": -0.04611206920539623,
+      "ci_high": 0.03625720508303599,
+      "p_two_sided": 0.828
+    },
+    "MK-FedSecure_vs_Centralised_AR-FIN_roc_auc": {
+      "mean_diff": 0.07619501248462038,
+      "ci_low": 0.018102224614605072,
+      "ci_high": 0.1492067968806542,
+      "p_two_sided": 0.0
+    }
+  },
+  "friedman_fl": {
+    "methods": [
+      "FedAvg",
+      "FedProx",
+      "SCAFFOLD",
+      "SecAgg",
+      "SingleKey-CKKS",
+      "Threshold-MK-CKKS",
+      "MK-FedSecure"
+    ],
+    "statistic": 9.285714285714278,
+    "p_value": 0.1581358017145834,
+    "n_seeds": 3
+  },
+  "wilcoxon": {
+    "MK-FedSecure_vs_FedAvg_pr_auc": {
+      "statistic": 0.0,
+      "p_value": 0.25
+    }
+  }
+}

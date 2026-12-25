@@ -1,0 +1,484 @@
+{
+  "dataset_name": "ULB European Credit Card Fraud Detection",
+  "source": "OpenML ID 1597",
+  "source_url": "https://www.openml.org/data/v1/download/1673544/creditcard.arff",
+  "license": "Public (ODbL / OpenML Public)",
+  "cleaning": {
+    "original_rows": 284807,
+    "original_frauds": 492,
+    "original_fraud_rate": 0.001727485630620034,
+    "missing_values": 0,
+    "duplicate_rows_removed": 1081,
+    "dedup_rows": 283726,
+    "dedup_frauds": 473,
+    "dedup_fraud_rate": 0.001667101358352777
+  },
+  "selected_subset": {
+    "total_rows": 180000,
+    "total_frauds": 300,
+    "fraud_rate": 0.0016666666666666668,
+    "num_features": 33,
+    "feature_names": [
+      "Time",
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6",
+      "V7",
+      "V8",
+      "V9",
+      "V10",
+      "V11",
+      "V12",
+      "V13",
+      "V14",
+      "V15",
+      "V16",
+      "V17",
+      "V18",
+      "V19",
+      "V20",
+      "V21",
+      "V22",
+      "V23",
+      "V24",
+      "V25",
+      "V26",
+      "V27",
+      "V28",
+      "Amount",
+      "log_Amount",
+      "hour_sin",
+      "hour_cos"
+    ]
+  },
+  "splits": {
+    "train": {
+      "rows": 125999,
+      "frauds": 223,
+      "fraud_rate": 0.0017698553163120342,
+      "time_min": 0.0,
+      "time_max": 133082.0
+    },
+    "val": {
+      "rows": 27000,
+      "frauds": 36,
+      "fraud_rate": 0.0013333333333333333,
+      "time_min": 133083.0,
+      "time_max": 151486.0
+    },
+    "test": {
+      "rows": 27001,
+      "frauds": 41,
+      "fraud_rate": 0.0015184622791748453,
+      "time_min": 151486.0,
+      "time_max": 172792.0
+    }
+  },
+  "partitions": {
+    "iid_n8": [
+      {
+        "client": "client_0",
+        "n_samples": 15750,
+        "n_fraud": 28,
+        "fraud_rate": 0.0017777777777777779
+      },
+      {
+        "client": "client_1",
+        "n_samples": 15750,
+        "n_fraud": 28,
+        "fraud_rate": 0.0017777777777777779
+      },
+      {
+        "client": "client_2",
+        "n_samples": 15750,
+        "n_fraud": 28,
+        "fraud_rate": 0.0017777777777777779
+      },
+      {
+        "client": "client_3",
+        "n_samples": 15750,
+        "n_fraud": 28,
+        "fraud_rate": 0.0017777777777777779
+      },
+      {
+        "client": "client_4",
+        "n_samples": 15750,
+        "n_fraud": 28,
+        "fraud_rate": 0.0017777777777777779
+      },
+      {
+        "client": "client_5",
+        "n_samples": 15750,
+        "n_fraud": 28,
+        "fraud_rate": 0.0017777777777777779
+      },
+      {
+        "client": "client_6",
+        "n_samples": 15750,
+        "n_fraud": 28,
+        "fraud_rate": 0.0017777777777777779
+      },
+      {
+        "client": "client_7",
+        "n_samples": 15749,
+        "n_fraud": 27,
+        "fraud_rate": 0.0017143945647342688
+      }
+    ],
+    "non_iid_a05_n8": [
+      {
+        "client": "client_0",
+        "n_samples": 7641,
+        "n_fraud": 8,
+        "fraud_rate": 0.0010469833791388562
+      },
+      {
+        "client": "client_1",
+        "n_samples": 6219,
+        "n_fraud": 2,
+        "fraud_rate": 0.00032159511175430133
+      },
+      {
+        "client": "client_2",
+        "n_samples": 15134,
+        "n_fraud": 9,
+        "fraud_rate": 0.0005946874587022598
+      },
+      {
+        "client": "client_3",
+        "n_samples": 3176,
+        "n_fraud": 114,
+        "fraud_rate": 0.03589420654911839
+      },
+      {
+        "client": "client_4",
+        "n_samples": 42092,
+        "n_fraud": 26,
+        "fraud_rate": 0.0006176945737907441
+      },
+      {
+        "client": "client_5",
+        "n_samples": 16308,
+        "n_fraud": 8,
+        "fraud_rate": 0.0004905567819475104
+      },
+      {
+        "client": "client_6",
+        "n_samples": 23884,
+        "n_fraud": 45,
+        "fraud_rate": 0.001884106514821638
+      },
+      {
+        "client": "client_7",
+        "n_samples": 11545,
+        "n_fraud": 11,
+        "fraud_rate": 0.0009527934170636639
+      }
+    ],
+    "non_iid_a02_n8": [
+      {
+        "client": "client_0",
+        "n_samples": 17597,
+        "n_fraud": 2,
+        "fraud_rate": 0.00011365573677331363
+      },
+      {
+        "client": "client_1",
+        "n_samples": 19384,
+        "n_fraud": 2,
+        "fraud_rate": 0.0001031778786628147
+      },
+      {
+        "client": "client_2",
+        "n_samples": 17394,
+        "n_fraud": 2,
+        "fraud_rate": 0.00011498217776244682
+      },
+      {
+        "client": "client_3",
+        "n_samples": 11012,
+        "n_fraud": 2,
+        "fraud_rate": 0.00018162005085361425
+      },
+      {
+        "client": "client_4",
+        "n_samples": 6595,
+        "n_fraud": 4,
+        "fraud_rate": 0.0006065200909780137
+      },
+      {
+        "client": "client_5",
+        "n_samples": 7449,
+        "n_fraud": 65,
+        "fraud_rate": 0.008726003490401396
+      },
+      {
+        "client": "client_6",
+        "n_samples": 34778,
+        "n_fraud": 16,
+        "fraud_rate": 0.0004600609580769452
+      },
+      {
+        "client": "client_7",
+        "n_samples": 11790,
+        "n_fraud": 130,
+        "fraud_rate": 0.01102629346904156
+      }
+    ],
+    "scalability_non_iid_a05": {
+      "4": [
+        {
+          "client": "client_0",
+          "n_samples": 30705,
+          "n_fraud": 18,
+          "fraud_rate": 0.0005862237420615535
+        },
+        {
+          "client": "client_1",
+          "n_samples": 29128,
+          "n_fraud": 2,
+          "fraud_rate": 6.866245536940401e-05
+        },
+        {
+          "client": "client_2",
+          "n_samples": 26458,
+          "n_fraud": 197,
+          "fraud_rate": 0.007445763096227984
+        },
+        {
+          "client": "client_3",
+          "n_samples": 39708,
+          "n_fraud": 6,
+          "fraud_rate": 0.0001511030522816561
+        }
+      ],
+      "6": [
+        {
+          "client": "client_0",
+          "n_samples": 5642,
+          "n_fraud": 139,
+          "fraud_rate": 0.024636653668911733
+        },
+        {
+          "client": "client_1",
+          "n_samples": 79477,
+          "n_fraud": 6,
+          "fraud_rate": 7.549353901128628e-05
+        },
+        {
+          "client": "client_2",
+          "n_samples": 7540,
+          "n_fraud": 6,
+          "fraud_rate": 0.0007957559681697613
+        },
+        {
+          "client": "client_3",
+          "n_samples": 5145,
+          "n_fraud": 9,
+          "fraud_rate": 0.001749271137026239
+        },
+        {
+          "client": "client_4",
+          "n_samples": 13530,
+          "n_fraud": 56,
+          "fraud_rate": 0.004138950480413895
+        },
+        {
+          "client": "client_5",
+          "n_samples": 14665,
+          "n_fraud": 7,
+          "fraud_rate": 0.00047732696897374703
+        }
+      ],
+      "8": [
+        {
+          "client": "client_0",
+          "n_samples": 12609,
+          "n_fraud": 64,
+          "fraud_rate": 0.005075739551114284
+        },
+        {
+          "client": "client_1",
+          "n_samples": 20138,
+          "n_fraud": 2,
+          "fraud_rate": 9.931472837421789e-05
+        },
+        {
+          "client": "client_2",
+          "n_samples": 3281,
+          "n_fraud": 3,
+          "fraud_rate": 0.0009143553794574825
+        },
+        {
+          "client": "client_3",
+          "n_samples": 5524,
+          "n_fraud": 8,
+          "fraud_rate": 0.001448225923244026
+        },
+        {
+          "client": "client_4",
+          "n_samples": 31205,
+          "n_fraud": 5,
+          "fraud_rate": 0.0001602307322544464
+        },
+        {
+          "client": "client_5",
+          "n_samples": 21255,
+          "n_fraud": 27,
+          "fraud_rate": 0.0012702893436838392
+        },
+        {
+          "client": "client_6",
+          "n_samples": 23232,
+          "n_fraud": 40,
+          "fraud_rate": 0.001721763085399449
+        },
+        {
+          "client": "client_7",
+          "n_samples": 8755,
+          "n_fraud": 74,
+          "fraud_rate": 0.00845231296402056
+        }
+      ],
+      "10": [
+        {
+          "client": "client_0",
+          "n_samples": 9123,
+          "n_fraud": 4,
+          "fraud_rate": 0.00043845226350981036
+        },
+        {
+          "client": "client_1",
+          "n_samples": 9225,
+          "n_fraud": 2,
+          "fraud_rate": 0.00021680216802168022
+        },
+        {
+          "client": "client_2",
+          "n_samples": 11727,
+          "n_fraud": 12,
+          "fraud_rate": 0.0010232796111537478
+        },
+        {
+          "client": "client_3",
+          "n_samples": 7111,
+          "n_fraud": 17,
+          "fraud_rate": 0.002390662354099283
+        },
+        {
+          "client": "client_4",
+          "n_samples": 19054,
+          "n_fraud": 4,
+          "fraud_rate": 0.00020992967355935762
+        },
+        {
+          "client": "client_5",
+          "n_samples": 16837,
+          "n_fraud": 48,
+          "fraud_rate": 0.002850864168200986
+        },
+        {
+          "client": "client_6",
+          "n_samples": 4455,
+          "n_fraud": 7,
+          "fraud_rate": 0.0015712682379349046
+        },
+        {
+          "client": "client_7",
+          "n_samples": 39328,
+          "n_fraud": 2,
+          "fraud_rate": 5.085435313262815e-05
+        },
+        {
+          "client": "client_8",
+          "n_samples": 3867,
+          "n_fraud": 24,
+          "fraud_rate": 0.0062063615205585725
+        },
+        {
+          "client": "client_9",
+          "n_samples": 5272,
+          "n_fraud": 103,
+          "fraud_rate": 0.019537177541729893
+        }
+      ],
+      "12": [
+        {
+          "client": "client_0",
+          "n_samples": 5350,
+          "n_fraud": 56,
+          "fraud_rate": 0.010467289719626169
+        },
+        {
+          "client": "client_1",
+          "n_samples": 7011,
+          "n_fraud": 3,
+          "fraud_rate": 0.0004278990158322636
+        },
+        {
+          "client": "client_2",
+          "n_samples": 5464,
+          "n_fraud": 24,
+          "fraud_rate": 0.004392386530014641
+        },
+        {
+          "client": "client_3",
+          "n_samples": 7070,
+          "n_fraud": 45,
+          "fraud_rate": 0.006364922206506365
+        },
+        {
+          "client": "client_4",
+          "n_samples": 17633,
+          "n_fraud": 21,
+          "fraud_rate": 0.0011909487892020642
+        },
+        {
+          "client": "client_5",
+          "n_samples": 8469,
+          "n_fraud": 5,
+          "fraud_rate": 0.0005903884756169559
+        },
+        {
+          "client": "client_6",
+          "n_samples": 18677,
+          "n_fraud": 7,
+          "fraud_rate": 0.0003747925255662044
+        },
+        {
+          "client": "client_7",
+          "n_samples": 8810,
+          "n_fraud": 27,
+          "fraud_rate": 0.0030646992054483542
+        },
+        {
+          "client": "client_8",
+          "n_samples": 15243,
+          "n_fraud": 7,
+          "fraud_rate": 0.00045922718624942597
+        },
+        {
+          "client": "client_9",
+          "n_samples": 13194,
+          "n_fraud": 11,
+          "fraud_rate": 0.0008337122934667273
+        },
+        {
+          "client": "client_10",
+          "n_samples": 3653,
+          "n_fraud": 6,
+          "fraud_rate": 0.0016424856282507528
+        },
+        {
+          "client": "client_11",
+          "n_samples": 15425,
+          "n_fraud": 11,
+          "fraud_rate": 0.000713128038897893
+        }
+      ]
+    }
+  }
+}
