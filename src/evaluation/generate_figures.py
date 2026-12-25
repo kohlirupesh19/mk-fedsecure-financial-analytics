@@ -107,10 +107,10 @@ def fig01_architecture() -> None:
     layers = [
         (0.805, 0.105, "Layer 6: Financial Intelligence & Monitoring", "Fraud Risk Scoring  |  PR-AUC / ROC-AUC  |  Institution-Level Alerting", LIGHT_INDIGO, INDIGO),
         (0.665, 0.102, "Layer 5: Adaptive Privacy & Communication Optimisation", "Round-Robin Block Scheduling (50%)  |  Residual Error Feedback  |  Drift-Aware Weighting", LIGHT_AMBER, AMBER),
-        (0.495, 0.095, "Layer 4: Privacy-Preserving Federated Aggregation", "Honest-but-Curious Coordinator: EvalMult(pt_w) + EvalAdd on Ciphertexts (No Secret Key)", LIGHT_TEAL, TEAL),
-        (0.358, 0.095, "Layer 3: Threshold Multiparty CKKS Layer", "Interactive MultipartyKeyGen (sk_1..sk_N)  |  Joint pk  |  DecryptLead / Main / Fusion", LIGHT_TEAL, TEAL),
-        (0.205, 0.102, "Layer 2: AR-FIN Local Feature Encoder (Plaintext)", "Embedding  →  2× Residual Blocks  →  SE Attention  →  Anomaly Branch  →  Focal Head (25,731 params)", LIGHT_BLUE, NAVY),
-        (0.062, 0.102, "Layer 1: Distributed Financial Data Layer (Local Only)", "N = 8 Institutions  |  180,000 ULB Card Transactions  |  Non-IID Dirichlet α = 0.5  |  Raw Data Stays Local", LIGHT_GRAY, SLATE),
+        (0.495, 0.095, "Layer 4: Privacy-Preserving Federated Aggregation", r"Honest-but-Curious Coordinator: $\mathrm{EvalMult}(p_i) + \mathrm{EvalAdd}$ on Ciphertexts (No Secret Key)", LIGHT_TEAL, TEAL),
+        (0.358, 0.095, "Layer 3: Threshold Multiparty CKKS Layer", r"Interactive MultipartyKeyGen ($sk_1, \dots, sk_N$)  |  Joint $pk$  |  DecryptLead / Main / Fusion", LIGHT_TEAL, TEAL),
+        (0.205, 0.102, "Layer 2: AR-FIN Local Feature Encoder (Plaintext)", r"Embedding  $\rightarrow$  $2\times$ Residual Blocks  $\rightarrow$  SE Attention  $\rightarrow$  Anomaly Branch  $\rightarrow$  Focal Head (25,731 params)", LIGHT_BLUE, NAVY),
+        (0.062, 0.102, "Layer 1: Distributed Financial Data Layer (Local Only)", r"$N = 8$ Institutions  |  180,000 ULB Card Transactions  |  Non-IID Dirichlet $\alpha = 0.5$  |  Raw Data Stays Local", LIGHT_GRAY, SLATE),
     ]
     for y, h, t, s, fc, ec in layers:
         draw_box(ax, 0.075, y, 0.85, h, t, s, fc=fc, ec=ec, lw=1.3, ts=8.9, ss=7.3, title_y=0.65, sub_y=0.30)
@@ -132,36 +132,36 @@ def fig02_fl_workflow() -> None:
     bc_y = 0.845
     ax.plot([0.875, 0.875, 0.130], [0.589, bc_y, bc_y], color=INDIGO, lw=1.45, zorder=4)
     draw_arrow(ax, 0.130, bc_y, 0.130, 0.775, color=INDIGO, lw=1.45, z=5)
-    ax.text(0.505, bc_y, "  Global Updated Model:  w_global  ←  w_global + Dec(ct_agg)  ",
+    ax.text(0.505, bc_y, r"  Global Updated Model:  $w_{\mathrm{global}} \leftarrow w_{\mathrm{global}} + \mathrm{Dec}(ct_{\mathrm{agg}})$  ",
             ha="center", va="center", fontsize=8.0, fontweight="bold", color=INDIGO, zorder=6,
             bbox=dict(boxstyle="round,pad=0.22", facecolor="white", edgecolor=INDIGO, linewidth=0.9))
 
     banks = [
-        ("Bank 1 (Retail)", "Local Data + sk_1"),
-        ("Bank 2 (Boutique)", "Local Data + sk_2"),
-        ("Bank 3 (Processor)", "Local Data + sk_3"),
-        ("Banks 4–8\n(Consortium)", "Local Data + sk_4..8"),
+        ("Bank 1 (Retail)", r"Local Data + $sk_1$"),
+        ("Bank 2 (Boutique)", r"Local Data + $sk_2$"),
+        ("Bank 3 (Processor)", r"Local Data + $sk_3$"),
+        ("Banks 4–8\n(Consortium)", r"Local Data + $sk_4 \dots sk_8$"),
     ]
     ys = [0.635, 0.455, 0.275, 0.095]
     bh = 0.130
     for (b, sub), y in zip(banks, ys):
         draw_box(ax, 0.035, y, 0.190, bh, b, sub, fc=LIGHT_BLUE, ec=NAVY, ts=8.3, ss=7.0)
-        draw_box(ax, 0.275, y + 0.008, 0.160, bh - 0.016, "AR-FIN", "Train locally\nEnc_pk(Δw_i)", fc=LIGHT_TEAL, ec=TEAL, ts=8.3, ss=6.7, title_y=0.70, sub_y=0.32)
+        draw_box(ax, 0.275, y + 0.008, 0.160, bh - 0.016, "AR-FIN", "Train locally\n" + r"$\mathrm{Enc}_{pk}(\Delta w_i)$", fc=LIGHT_TEAL, ec=TEAL, ts=8.3, ss=6.8, title_y=0.70, sub_y=0.32)
         draw_arrow(ax, 0.229, y + bh / 2, 0.271, y + bh / 2, color=NAVY, lw=1.3)
         draw_arrow(ax, 0.439, y + bh / 2, 0.516, 0.440 + (y - 0.365) * 0.22, color=TEAL, lw=1.25)
 
     draw_box(ax, 0.520, 0.285, 0.210, 0.300,
              "Coordinator",
-             "Honest-but-Curious\nNo secret key share\n\nct_agg = Σ p_i · ct_i\n(Ciphertext only)",
+             "Honest-but-Curious\nNo secret key share\n\n" + r"$ct_{\mathrm{agg}} = \bigoplus{}_i\, p_i \odot ct_i$" + "\n(Ciphertext only)",
              fc=LIGHT_AMBER, ec=AMBER, ts=9.2, ss=7.2, title_y=0.78, sub_y=0.38)
 
     draw_box(ax, 0.785, 0.285, 0.180, 0.300,
              "Threshold\nDecryption",
-             "DecryptLead\n+ DecryptMain\n+ Fusion\n(All N shares)",
+             "DecryptLead\n+ DecryptMain\n+ Fusion\n" + r"(All $N$ shares)",
              fc=LIGHT_TEAL, ec=TEAL, ts=8.9, ss=7.0, title_y=0.76, sub_y=0.33)
 
     draw_arrow(ax, 0.734, 0.435, 0.781, 0.435, color=TEAL, lw=1.6)
-    ax.text(0.50, 0.032, "Raw transaction records and secret key shares sk_i never leave their originating institution.", ha="center", fontsize=7.6, color=SLATE)
+    ax.text(0.50, 0.032, r"Raw transaction records and secret key shares $sk_i$ never leave their originating institution.", ha="center", fontsize=7.6, color=SLATE)
     save_fig(fig, "fig02_fl_workflow")
 
 
@@ -173,12 +173,12 @@ def fig03_arfin_encoder() -> None:
     xs = [0.020, 0.175, 0.340, 0.515, 0.680, 0.840]
     ws = [0.120, 0.130, 0.140, 0.130, 0.125, 0.140]
     items = [
-        ("Input\nFeatures", "d = 33\nV1–V28, Time,\nAmt, Cyclical", LIGHT_GRAY, SLATE),
-        ("Feature\nEmbedding", "Linear(33→64)\nLayerNorm\nGELU", LIGHT_BLUE, NAVY),
-        ("2× Residual\nBlocks", "LN→Lin→GELU\nDropout(0.2)\nLinear + Skip", LIGHT_BLUE, NAVY),
-        ("Behaviour\nAttention (SE)", "64→16→64\nSigmoid Gate\nChannel Weight", LIGHT_AMBER, AMBER),
-        ("Anomaly\nBranch", "AE: 64→16→64\nMSE Score e(x)\nAux Loss: 0.1", LIGHT_TEAL, TEAL),
-        ("Classification\nHead", "Concat [h, e]\nLN→65→32→1\nFocal Loss γ=2", LIGHT_INDIGO, INDIGO),
+        ("Input\nFeatures", r"$d = 33$" + "\nV1–V28, Time,\nAmt, Cyclical", LIGHT_GRAY, SLATE),
+        ("Feature\nEmbedding", r"Linear($33 \rightarrow 64$)" + "\nLayerNorm\nGELU", LIGHT_BLUE, NAVY),
+        (r"$2\times$ Residual" + "\nBlocks", r"LN$\rightarrow$Lin$\rightarrow$GELU" + "\nDropout(0.2)\nLinear + Skip", LIGHT_BLUE, NAVY),
+        ("Behaviour\nAttention (SE)", r"$64 \rightarrow 16 \rightarrow 64$" + "\nSigmoid Gate\nChannel Weight", LIGHT_AMBER, AMBER),
+        ("Anomaly\nBranch", r"AE: $64 \rightarrow 16 \rightarrow 64$" + "\nMSE Score " + r"$e(x)$" + "\nAux Loss: 0.1", LIGHT_TEAL, TEAL),
+        ("Classification\nHead", r"Concat $[h, e]$" + "\n" + r"LN$\rightarrow 65 \rightarrow 32 \rightarrow 1$" + "\nFocal Loss " + r"$\gamma = 2$", LIGHT_INDIGO, INDIGO),
     ]
     for x, w, (t, s, fc, ec) in zip(xs, ws, items):
         draw_box(ax, x, 0.255, w, 0.480, t, s, fc=fc, ec=ec, ts=8.3, ss=6.8, title_y=0.72, sub_y=0.31)
@@ -195,7 +195,7 @@ def fig03_arfin_encoder() -> None:
     draw_arrow(ax, 0.836, 0.185, 0.836, 0.255, color=SLATE, lw=1.1, ls="--", z=5)
     ax.text(0.742, 0.150, "latent vector h", ha="center", fontsize=6.9, color=SLATE)
 
-    ax.text(0.50, 0.065, "Compact 25,731-parameter footprint packs into 4 CKKS ciphertexts (8,192 slots each) at ringDim = 16,384.",
+    ax.text(0.50, 0.065, r"Compact 25,731-parameter footprint packs into 4 CKKS ciphertexts (8,192 slots each) at $N_{\mathrm{poly}} = 16{,}384$.",
             ha="center", fontsize=7.9, color=SLATE)
     save_fig(fig, "fig03_arfin_encoder")
 
@@ -207,10 +207,10 @@ def fig04_mkhe_workflow() -> None:
     xs = [0.025, 0.220, 0.415, 0.610, 0.805]
     w = 0.165
     steps = [
-        ("1. CRS &\nContext", "ringDim = 16,384\nscale = 50 bits\ndepth = 1\nHEStd_128_classic", LIGHT_GRAY, SLATE),
-        ("2. Multiparty\nKeyGen", "Chain sk_1..sk_N\nNo trusted dealer\nJoint pk = Σ pk_i", LIGHT_BLUE, NAVY),
-        ("3. Local Pack\n& Encrypt", "Pack Δw_i into\n4×8,192 slots\nct_i = Enc_pk(Δw_i)", LIGHT_TEAL, TEAL),
-        ("4. Homomorphic\nAggregation", "ct_agg =\nΣ EvalMult(ct_i, p_i)\n(Coordinator)", LIGHT_AMBER, AMBER),
+        ("1. CRS &\nContext", r"$N_{\mathrm{poly}} = 16{,}384$" + "\nscale = 50 bits\ndepth = 1\nHEStd_128_classic", LIGHT_GRAY, SLATE),
+        ("2. Multiparty\nKeyGen", r"Chain $sk_1, \dots, sk_N$" + "\nNo trusted dealer\n" + r"Joint $pk = \sum{}_i\, pk_i$", LIGHT_BLUE, NAVY),
+        ("3. Local Pack\n& Encrypt", r"Pack $\Delta w_i$ into" + "\n" + r"$4 \times 8{,}192$ slots" + "\n" + r"$ct_i = \mathrm{Enc}_{pk}(\Delta w_i)$", LIGHT_TEAL, TEAL),
+        ("4. Homomorphic\nAggregation", r"$ct_{\mathrm{agg}} =$" + "\n" + r"$\bigoplus{}_i\, p_i \odot ct_i$" + "\n(Coordinator)", LIGHT_AMBER, AMBER),
         ("5. Threshold\nDecryption", "Lead + Main shares\n(noise flooding)\nDecryptFusion()", LIGHT_INDIGO, INDIGO),
     ]
     for x, (t, s, fc, ec) in zip(xs, steps):
@@ -235,8 +235,8 @@ def fig05_key_ciphertext() -> None:
     ax.text(0.140, 0.830, "SECRET KEY DOMAIN", ha="center", fontsize=6.9, fontweight="bold", color=CRIMSON, zorder=2)
 
     ys = [0.625, 0.410, 0.195]
-    labels = [("Institution 1", "Share sk_1 (local)"), ("Institution 2", "Share sk_2 (local)"), ("Institution N", "Share sk_N (local)")]
-    d_labels = ["Partial Dec d_1", "Partial Dec d_2", "Partial Dec d_N"]
+    labels = [("Institution 1", r"Share $sk_1$ (local)"), ("Institution 2", r"Share $sk_2$ (local)"), (r"Institution $N$", r"Share $sk_N$ (local)")]
+    d_labels = [r"Partial Dec $d_1$", r"Partial Dec $d_2$", r"Partial Dec $d_N$"]
     for i, ((inst, sksub), dlab, y) in enumerate(zip(labels, d_labels, ys)):
         draw_box(ax, 0.045, y, 0.190, 0.155, inst, sksub, fc=LIGHT_RED, ec=CRIMSON, ts=8.3, ss=6.9, title_y=0.66, sub_y=0.31)
         draw_box(ax, 0.585, y, 0.195, 0.155, dlab, "Smudging noise\nadded locally", fc=LIGHT_TEAL, ec=TEAL, ts=8.2, ss=6.7, title_y=0.68, sub_y=0.30)
@@ -244,10 +244,10 @@ def fig05_key_ciphertext() -> None:
         draw_arrow(ax, 0.514, 0.490, 0.581, y + 0.077, color=TEAL, lw=1.25, z=5)
         draw_arrow(ax, 0.784, y + 0.077, 0.836, 0.490, color=INDIGO, lw=1.25, z=5)
 
-    draw_box(ax, 0.340, 0.345, 0.170, 0.290, "Joint pk &\nct_agg", "Public info\n512.8 KB\nper chunk", fc=LIGHT_AMBER, ec=AMBER, ts=8.5, ss=7.0, title_y=0.72, sub_y=0.32)
-    draw_box(ax, 0.840, 0.345, 0.135, 0.290, "Fusion", "Recovers\nΣ p_i Δw_i\nonly", fc=LIGHT_INDIGO, ec=INDIGO, ts=8.8, ss=7.0, title_y=0.72, sub_y=0.32)
+    draw_box(ax, 0.340, 0.345, 0.170, 0.290, r"Joint $pk$ &" + "\n" + r"$ct_{\mathrm{agg}}$", "Public info\n512.8 KB\nper chunk", fc=LIGHT_AMBER, ec=AMBER, ts=8.5, ss=7.0, title_y=0.72, sub_y=0.32)
+    draw_box(ax, 0.840, 0.345, 0.135, 0.290, "Fusion", "Recovers\n" + r"$\sum{}_i\, p_i \Delta w_i$" + "\nonly", fc=LIGHT_INDIGO, ec=INDIGO, ts=8.8, ss=7.0, title_y=0.72, sub_y=0.32)
 
-    ax.text(0.50, 0.065, "No single key share can decrypt ct_agg: unauthorized single-share decryption yields error = 1e30 in OpenFHE tests.",
+    ax.text(0.50, 0.065, r"No single key share can decrypt $ct_{\mathrm{agg}}$: unauthorized single-share decryption yields error $\approx 10^{30}$ in OpenFHE tests.",
             ha="center", fontsize=7.9, color=CRIMSON, fontweight="bold")
     save_fig(fig, "fig05_key_ciphertext")
 
@@ -269,7 +269,7 @@ def fig06_encrypted_aggregation() -> None:
             draw_arrow(ax, 0.359, y + 0.056, 0.446, 0.270, color=SLATE, lw=1.15, ls="--")
 
     draw_box(ax, 0.450, 0.460, 0.250, 0.270, "Encrypted Round", "2 of 4 active blocks\n50% fewer ciphertexts\nEvalMult + EvalAdd", fc=LIGHT_AMBER, ec=AMBER, ts=8.7, ss=7.0, title_y=0.72, sub_y=0.33)
-    draw_box(ax, 0.450, 0.155, 0.250, 0.230, "Error Feedback", "r_i  ←  deferred Δw_i\nRe-injected in next\nscheduled round", fc=LIGHT_BLUE, ec=NAVY, ts=8.6, ss=6.9, title_y=0.72, sub_y=0.32)
+    draw_box(ax, 0.450, 0.155, 0.250, 0.230, "Error Feedback", r"$r_i \leftarrow$ deferred $\Delta w_i$" + "\nRe-injected in next\nscheduled round", fc=LIGHT_BLUE, ec=NAVY, ts=8.6, ss=6.9, title_y=0.72, sub_y=0.32)
     draw_box(ax, 0.770, 0.325, 0.185, 0.365, "Global\nUpdate", "Threshold\nDecrypt +\nFusion\n(All shares)", fc=LIGHT_INDIGO, ec=INDIGO, ts=8.9, ss=7.0, title_y=0.73, sub_y=0.32)
     draw_arrow(ax, 0.704, 0.595, 0.766, 0.525, color=INDIGO, lw=1.5)
     ax.text(0.50, 0.055, "Data-independent round-robin scheduling lowers upload volume and HE latency by ~40% without leaking gradient locations.",
@@ -514,7 +514,7 @@ def fig17_mia_evaluation(priv: dict) -> None:
     axes[1].bar(x, advs, color=cols, width=0.56)
     axes[1].set_ylim(0, 0.62); axes[1].set_xticks(x)
     axes[1].set_xticklabels([l.replace("_", "\n") for l in labels], fontsize=7.5)
-    axes[1].set_ylabel("Attack Advantage  2|AUC − 0.5|"); axes[1].set_title("Membership Inference Advantage"); axes[1].grid(axis="y")
+    axes[1].set_ylabel(r"Attack Advantage  $2\,|\mathrm{AUC} - 0.5|$"); axes[1].set_title("Membership Inference Advantage"); axes[1].grid(axis="y")
     fig.tight_layout()
     save_fig(fig, "fig17_mia_evaluation")
 
