@@ -1,446 +1,468 @@
-\documentclass[conference]{IEEEtran}
+\documentclass[a4paper,11pt]{article}
+
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb,amsfonts}
-\usepackage{algorithmic}
+\usepackage[a4paper,margin=2.54cm]{geometry}
+\usepackage{mathptmx}
+\usepackage{setspace}
+\usepackage{amsmath,amssymb,amsfonts,mathtools}
 \usepackage{algorithm}
+\usepackage{algorithmic}
 \usepackage{graphicx}
-\usepackage{textcomp}
-\usepackage{xcolor}
 \usepackage{booktabs}
-\usepackage{multirow}
-\usepackage{hyperref}
+\usepackage{tabularx}
+\usepackage{caption}
+\usepackage{titlesec}
 \usepackage{cite}
+\usepackage[hidelinks]{hyperref}
 
-\hypersetup{
-  colorlinks=true,
-  linkcolor=blue,
-  citecolor=blue,
-  urlcolor=blue
-}
+\setstretch{1.15}
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{0.5cm}
 
+\titleformat{\section}{\normalfont\fontsize{14}{17}\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalfont\fontsize{12}{15}\bfseries}{\thesubsection}{0.5em}{}
+\titleformat{\subsubsection}{\normalfont\fontsize{11}{14}\bfseries}{\thesubsubsection}{0.5em}{}
+
+\captionsetup{font={small},labelfont=bf,skip=6pt}
 \graphicspath{{../results/figures/}}
 
+\title{\fontsize{16}{20}\bfseries Computational Intelligence-Based Privacy-Preserving Federated Learning for Secure Financial Analytics Using Deep Learning and Multi-Key Homomorphic Encryption}
+
+\author{\normalsize Rupesh Kohli\\[4pt]
+\small Independent Researcher, Privacy-Preserving Machine Learning and Financial Analytics\\
+\small Repository: \url{https://github.com/kohlirupesh19/mk-fedsecure-financial-analytics}}
+
+\date{}
+
 \begin{document}
-
-\title{Computational Intelligence-Based Privacy-Preserving Federated Learning for Secure Financial Analytics Using Deep Learning and Multi-Key Homomorphic Encryption}
-
-\author{\IEEEauthorblockN{Rupesh Kohli}
-\IEEEauthorblockA{\textit{Independent Researcher, Privacy-Preserving Machine Learning \& Financial Analytics} \\
-GitHub: \url{https://github.com/kohlirupesh19/mk-fedsecure-financial-analytics}}}
 
 \maketitle
 
 \begin{abstract}
-Financial institutions must detect fraudulent transactions accurately without exchanging sensitive customer records. Centralised machine learning concentrates regulated data and creates single points of breach. Conventional federated learning keeps raw transactions local, yet plaintext model updates expose information to honest-but-curious coordinators. Single-key homomorphic encryption mitigates update exposure, but it forces independent banks to trust a single key holder. This paper introduces \textbf{MK-FedSecure}, an adaptive federated intelligence framework that combines a compact deep neural network, \textbf{AR-FIN} (25,731 parameters), with genuine \textbf{OpenFHE Threshold Multiparty CKKS} homomorphic encryption at 128-bit classical security (\texttt{HEStd\_128\_classic}). Each institution holds an independent secret key share produced via interactive \texttt{MultipartyKeyGen}. The coordinator aggregates encrypted updates using homomorphic plaintext-scalar multiplication and addition without holding any secret key. To reduce ciphertext overhead, MK-FedSecure applies data-independent round-robin block scheduling with residual error feedback and drift-aware client weighting. We evaluate MK-FedSecure on a deduplicated, temporally split 180,000-transaction subset of the ULB European Credit Card Fraud dataset across eight non-IID simulated banks. MK-FedSecure achieves a test PR-AUC of $0.8167 \pm 0.0095$, ROC-AUC of $0.9647$, and fraud F1 of $0.8585$. It outperforms naive Threshold-MK-CKKS by $+0.0276$ PR-AUC ($p=0.020$, paired bootstrap) while cutting ciphertext upload volume by $40.0\%$ (240.40 to 144.24~MB) and total OpenFHE cryptographic runtime by $40.1\%$ (3.22 to 1.93~s over 15 rounds). We also report unauthorized single-key decryption failures, client scaling from $N=2$ to $12$, ablation findings, and residual membership inference risks.
+\noindent Financial institutions must detect fraudulent transactions accurately without exchanging sensitive customer records. Centralised machine learning concentrates regulated data and creates single points of breach. Conventional federated learning (FL) keeps raw transactions local. However, plaintext model updates still expose sensitive information to honest-but-curious coordinators. Single-key homomorphic encryption (HE) protects updates in transit, yet it requires independent institutions to trust one key holder. This paper introduces \textbf{MK-FedSecure}, an adaptive federated intelligence framework combining a compact deep neural network, \textbf{AR-FIN} (25,731 parameters), with executable \textbf{OpenFHE Threshold Multiparty CKKS} encryption at 128-bit classical security (\texttt{HEStd\_128\_classic}). Each participating institution holds an independent secret key share generated through interactive \texttt{MultipartyKeyGen}. The coordinator aggregates encrypted model updates using homomorphic scalar multiplication and addition without possessing any secret key share. To reduce ciphertext overhead, MK-FedSecure applies data-independent round-robin block scheduling with residual error feedback and bounded drift-aware client weighting. We evaluated MK-FedSecure on a deduplicated, temporally split subset of 180,000 authentic transactions from the ULB European Credit Card Fraud Detection dataset across eight non-IID simulated institutions. MK-FedSecure achieved a test PR-AUC of $0.8167 \pm 0.0095$, a ROC-AUC of $0.9647$, and a fraud-class F1-score of $0.8585$. Compared with naive Threshold-MK-CKKS, it improved PR-AUC by $+0.0276$ ($p = 0.020$, paired bootstrap) while reducing ciphertext upload volume by $40.0\%$ (from 240.40 to 144.24~MB) and cumulative OpenFHE runtime by $40.1\%$ (from 3.22 to 1.93~s across 15 rounds). We also report unauthorized single-key decryption failures, linear client scaling from $N = 2$ to $N = 12$, component ablations, and empirical membership inference risks.
 \end{abstract}
 
-\begin{IEEEkeywords}
-Federated Learning; Multi-Key Homomorphic Encryption; Threshold CKKS; Privacy-Preserving Machine Learning; Financial Fraud Detection; Deep Learning; Computational Intelligence.
-\end{IEEEkeywords}
+\noindent\textbf{Keywords:} Federated Learning; Multi-Key Homomorphic Encryption; Threshold CKKS; Privacy-Preserving Machine Learning; Financial Fraud Detection; Deep Learning; Computational Intelligence.
 
 \section{Introduction}
-Financial institutions face mounting losses from payment fraud and account takeover. Accurate fraud detection benefits from diverse transaction patterns observed across multiple banks and payment processors. However, banking secrecy laws, data sovereignty mandates, and competitive barriers prohibit raw record pooling. Centralised training concentrates sensitive customer histories inside a single repository. A single compromise exposes millions of cardholders simultaneously.
+Financial institutions face persistent losses from payment fraud, card-not-present abuse, and account takeover. Effective fraud detection benefits from transaction patterns observed across multiple banks and payment processors. However, banking secrecy laws, data-sovereignty regulations, and commercial competition prevent institutions from pooling raw transaction records. Centralised machine learning creates a high-value concentration of regulated customer histories, where a single breach can expose millions of accounts simultaneously.
 
-Federated learning (FL) allows institutions to train shared predictive models without moving raw records \cite{mcmahan2017communication}. Each bank trains locally and transmits model updates to a coordinator. Unfortunately, plaintext updates leak sensitive patterns via gradient inversion and membership inference \cite{zhu2019deep,shokri2017membership}. Secure aggregation (SecAgg) masks updates using pairwise secret sharing \cite{bonawitz2017practical}. Yet SecAgg incurs interactive recovery rounds and still exposes the aggregate plaintext once unmasked.
+Federated learning (FL) enables collaborative model training without transferring raw records~\cite{mcmahan2017communication}. Each institution trains locally and sends parameter updates to a coordinating server. Nevertheless, plaintext updates leak sensitive attributes through gradient inversion and membership inference attacks (MIA)~\cite{zhu2019deep,shokri2017membership}. Secure aggregation (SecAgg) conceals individual updates through pairwise masking~\cite{bonawitz2017practical}. Yet SecAgg adds interactive recovery steps under dropout and still exposes the aggregated plaintext update once masks cancel.
 
-Homomorphic encryption (HE) permits arithmetic directly on ciphertexts. The CKKS scheme supports approximate floating-point operations suitable for neural network parameters \cite{cheon2017homomorphic}. Standard single-key CKKS relies on a trusted key holder, which creates unacceptable governance risk across competing banks. Multi-key and threshold multiparty HE remove that single point of trust by distributing secret key shares across participants \cite{asharov2012multiparty,chen2019efficient,mouchet2021multiparty}. Nevertheless, encrypted collaboration introduces substantial ciphertext expansion and latency overhead, especially under skewed non-IID financial data.
+Homomorphic encryption (HE) allows computation directly on ciphertexts. The Cheon--Kim--Kim--Song (CKKS) scheme supports packed approximate arithmetic over real-valued vectors, making it suitable for neural network parameters~\cite{cheon2017homomorphic}. However, standard single-key CKKS assumes a trusted key custodian, which is unacceptable among competing financial institutions. Multi-key and threshold multiparty HE address this limitation by distributing secret key shares across participating institutions~\cite{asharov2012multiparty,chen2019efficient,mouchet2021multiparty}. Still, encrypted aggregation increases ciphertext size, communication traffic, and processing latency, particularly under heterogeneous non-independent and identically distributed (non-IID) financial data.
 
-This paper makes four concrete contributions:
+This study develops and evaluates an executable framework that balances predictive accuracy, cryptographic key separation, and communication efficiency. The paper makes four primary contributions:
 \begin{enumerate}
-  \item \textbf{AR-FIN architecture:} We design a compact 25,731-parameter deep feature encoder combining pre-norm residual blocks, Squeeze-and-Excitation behaviour attention, and an auxiliary reconstruction anomaly branch. Its size packs into four CKKS ciphertexts at ring dimension $16{,}384$.
-  \item \textbf{Genuine OpenFHE Threshold Multiparty CKKS:} We implement an executable C++ cryptographic engine using OpenFHE \cite{albadawi2022openfhe} with interactive \texttt{MultipartyKeyGen}, ciphertext-only weighted aggregation, and threshold decryption (\texttt{Lead}/\texttt{Main}/\texttt{Fusion}). We explicitly distinguish threshold multiparty CKKS from arbitrary dynamic-key CDKS multi-key evaluation.
-  \item \textbf{Adaptive block-scheduled aggregation:} We reduce encrypted communication and HE runtime by $40\%$ after warmup using data-independent round-robin block scheduling with residual error feedback and bounded drift-aware client weighting.
-  \item \textbf{Rigorous empirical evaluation:} We execute multi-seed experiments on 180,000 authentic, deduplicated ULB card transactions under strict temporal splitting, reporting statistical confidence intervals, cryptographic error sweeps, linear client scaling, ablations, and honest privacy limitations.
+  \item \textbf{AR-FIN feature encoder:} We design the Adaptive Residual Financial Intelligence Network (AR-FIN), a compact 25,731-parameter deep neural architecture integrating pre-norm residual blocks, Squeeze-and-Excitation (SE) behaviour attention, and an auxiliary reconstruction anomaly branch. Its parameter vector packs into four CKKS ciphertexts at ring dimension $16{,}384$.
+  \item \textbf{Executable Threshold Multiparty CKKS engine:} We implement a C++ cryptographic backend built on OpenFHE~\cite{albadawi2022openfhe} featuring interactive \texttt{MultipartyKeyGen}, ciphertext-only weighted aggregation, and noise-flooded threshold decryption (\texttt{Lead}, \texttt{Main}, and \texttt{Fusion}). We distinguish this construction explicitly from dynamic-key CDKS multi-key evaluation.
+  \item \textbf{Adaptive block-scheduled encrypted aggregation:} We reduce ciphertext upload volume and HE runtime by approximately $40\%$ after warmup using data-independent round-robin block scheduling with local residual error feedback and bounded drift-aware client weighting.
+  \item \textbf{Reproducible multi-seed evaluation:} We benchmark MK-FedSecure against classical, deep learning, and federated baselines on 180,000 deduplicated ULB card transactions using a strict temporal split, paired bootstrap confidence intervals, cryptographic error sweeps, linear client-scaling benchmarks, ablations, and empirical MIA evaluation.
 \end{enumerate}
 
-The framework carries direct economic and social importance. Stronger cross-institution fraud detection lowers chargeback losses for merchants and issuers. Better precision protects legitimate consumers from disruptive card declines. Distributed key custody also supports regulatory compliance across banks, fintech firms, and financial supervisors.
+The study carries clear economic and practical significance. Stronger cross-institution fraud detection helps issuers and merchants curb chargeback losses. Higher precision limits unnecessary card declines that disrupt legitimate consumers. Distributed key custody also supports regulatory expectations for institutional accountability across banks, payment networks, and financial supervisors.
 
-\section{Related Work}
+\section{Literature Review}
 \subsection{Privacy-Preserving Financial Fraud Detection}
-Credit card fraud detection exhibits severe class imbalance, verification latency, and temporal drift \cite{dalpozzolo2018credit}. Tree ensembles such as Random Forest, XGBoost, and LightGBM remain strong tabular baselines. Modern deep tabular models, including FT-Transformer \cite{gorishniy2021revisiting}, improve representation learning via feature tokenization. However, centralising multi-bank data violates privacy regulations. Federated fraud detection studies explore horizontal model sharing, yet most evaluate plaintext FedAvg without verified multiparty encryption.
+Credit card fraud datasets exhibit severe class imbalance, delayed verification labels, and temporal concept drift~\cite{dalpozzolo2018credit}. Tree-based ensembles, including Random Forest, XGBoost, and LightGBM, remain strong baselines for tabular financial records. Deep tabular architectures such as the Feature Tokenizer Transformer (FT-Transformer) apply self-attention across tokenized numeric features~\cite{gorishniy2021revisiting}. However, centralised training across banks conflicts with data-protection mandates. Existing federated fraud-detection studies frequently rely on plaintext FedAvg without verifying multiparty cryptographic aggregation.
 
 \subsection{Federated Optimisation Under Heterogeneity}
-FedAvg averages client weights proportional to sample count \cite{mcmahan2017communication}. Under non-IID institutional distributions, client drift degrades convergence. FedProx adds a local proximal penalty $\frac{\mu}{2}\|w - w_t\|^2$ to stabilize heterogeneous updates \cite{li2020federated}. SCAFFOLD introduces control variates to correct gradient drift \cite{karimireddy2020scaffold}. Neither method encrypts model updates against an honest-but-curious coordinator.
+Federated Averaging (FedAvg) combines client models in proportion to local sample counts~\cite{mcmahan2017communication}. Under non-IID institutional distributions, local updates diverge and degrade global convergence. FedProx introduces a proximal penalty $\frac{\mu}{2}\|w - w^{(t)}\|_2^2$ to constrain client drift~\cite{li2020federated}. SCAFFOLD maintains control variates to correct local gradient bias~\cite{karimireddy2020scaffold}. Both algorithms improve stability under heterogeneity, yet neither conceals client updates from an honest-but-curious coordinator.
 
 \subsection{Secure Aggregation and Multiparty Homomorphic Encryption}
-Bonawitz et al. \cite{bonawitz2017practical} introduced practical pairwise-masking secure aggregation (SecAgg). SecAgg protects individual updates but requires interactive recovery under dropouts. CKKS enables packed approximate arithmetic over real vectors \cite{cheon2017homomorphic}. Asharov et al. \cite{asharov2012multiparty} formalized threshold multiparty FHE from RLWE. Mouchet et al. \cite{mouchet2021multiparty} engineered practical multiparty HE protocols with distributed key switching and decryption flooding. Chen et al. \cite{chen2019efficient} proposed CDKS packed multi-key HE supporting dynamic independent keys, though ciphertext expansion scales with the number of active keys. OpenFHE provides production-grade C++ implementations of single-key and threshold multiparty CKKS \cite{albadawi2022openfhe}.
+Bonawitz et al.~\cite{bonawitz2017practical} proposed practical pairwise-masking SecAgg so a coordinator learns only the sum of client updates. Although SecAgg protects individual vectors, dropout recovery requires additional communication rounds. CKKS enables packed approximate floating-point operations directly over ciphertexts~\cite{cheon2017homomorphic}. Asharov et al.~\cite{asharov2012multiparty} formalized threshold multiparty FHE from Ring Learning With Errors (RLWE). Mouchet et al.~\cite{mouchet2021multiparty} engineered practical multiparty HE protocols with distributed key generation and decryption flooding. Chen et al.~\cite{chen2019efficient} introduced CDKS packed multi-key HE for arbitrary independent keys, although ciphertext size expands with the number of active keys. OpenFHE provides production-ready C++ implementations of single-key and threshold multiparty CKKS~\cite{albadawi2022openfhe}.
 
-\subsection{Identified Research Gap}
-Existing literature rarely integrates all four requirements on a single benchmark: (i) compact deep fraud models tuned for extreme imbalance, (ii) genuine executable threshold multiparty CKKS with verified wrong-key failure, (iii) communication-efficient ciphertext scheduling without leaking gradient positions, and (iv) honest empirical privacy attack testing alongside statistical validation. MK-FedSecure directly closes this gap.
+\subsection{Research Gap}
+Few experimental studies simultaneously satisfy four engineering requirements on a single authentic financial benchmark: (i) a compact deep fraud model suited to extreme class imbalance, (ii) executable threshold multiparty CKKS with verified unauthorized-key failure, (iii) communication-efficient ciphertext scheduling that reveals no gradient locations, and (iv) transparent privacy-attack and statistical testing. MK-FedSecure addresses this combined gap directly.
 
 \section{Problem Formulation and Threat Model}
-\subsection{System Model}
-Consider $N$ independent financial institutions $\mathcal{I} = \{1, \dots, N\}$. Each institution $i$ retains a private dataset $\mathcal{D}_i = \{(x_{i,k}, y_{i,k})\}_{k=1}^{n_i}$, where $x_{i,k} \in \mathbb{R}^{d}$ denotes standardized transaction features and $y_{i,k} \in \{0,1\}$ denotes the fraud label. The global federated objective is:
+\subsection{System Model and Federated Objective}
+Let $\mathcal{I} = \{1, \dots, N\}$ denote $N$ independent financial institutions. Institution $i$ holds a private local dataset $\mathcal{D}_i = \{(x_{i,k}, y_{i,k})\}_{k=1}^{n_i}$, where $x_{i,k} \in \mathbb{R}^{d}$ is a standardized transaction feature vector of dimension $d = 33$ and $y_{i,k} \in \{0, 1\}$ indicates fraud. The global learning objective is
 \begin{equation}
-  \min_{w \in \mathbb{R}^{P}} \; F(w) = \sum_{i=1}^{N} p_i \, F_i(w), \quad \sum_{i=1}^{N} p_i = 1,
+  \min_{w \in \mathbb{R}^{P}} \; F(w) = \sum_{i=1}^{N} p_i \, F_i(w), \qquad \sum_{i=1}^{N} p_i = 1,
+  \label{eq:fedobj}
 \end{equation}
-where $F_i(w)$ is the local empirical loss at institution $i$ and $p_i \ge 0$ is its aggregation weight. At round $t$, institution $i$ computes local parameters $w_i^{(t)}$ and update vector:
+where $P$ is the number of trainable parameters, $F_i(w)$ is the local empirical loss at institution $i$, and $p_i \ge 0$ is its aggregation weight. At communication round $t$, institution $i$ computes local parameters $w_i^{(t)}$ and produces a norm-clipped update:
 \begin{equation}
-  \Delta w_i^{(t)} = \text{Clip}_{C}\!\left(w_i^{(t)} - w^{(t)}\right),
+  \Delta w_i^{(t)} = \operatorname{Clip}_{C}\!\left(w_i^{(t)} - w^{(t-1)}\right),
+  \label{eq:clip}
 \end{equation}
-where $\text{Clip}_{C}(u) = u \cdot \min(1, C / \|u\|_2)$ bounds update norms.
+where $\operatorname{Clip}_{C}(u) = u \cdot \min(1, C / \|u\|_2)$ and $C > 0$ is the maximum $\ell_2$ clipping threshold.
 
-\subsection{Cryptographic Distinction: Threshold Multiparty CKKS}
-We explicitly state the cryptographic construction. Rather than arbitrary dynamic-key CDKS multi-key evaluation on unrelated public keys, our OpenFHE engine implements \textbf{Threshold Multiparty CKKS} \cite{asharov2012multiparty,mouchet2021multiparty}. Participants interactively generate independent secret key shares $\{sk_i\}_{i=1}^{N}$ and a joint public key $pk = \sum_{i=1}^{N} pk_i$ under a common reference polynomial $a$. No trusted dealer ever holds the combined secret key $sk = \sum_{i=1}^{N} sk_i$. Local training runs in plaintext at each bank; \emph{only update aggregation runs homomorphically}.
+\subsection{Threshold Multiparty CKKS Formulation}
+We explicitly distinguish our cryptographic protocol from arbitrary dynamic-key CDKS multi-key evaluation. Our OpenFHE engine implements \textbf{Threshold Multiparty CKKS}~\cite{asharov2012multiparty,mouchet2021multiparty}. Participating institutions interactively generate independent secret key shares $\{sk_i\}_{i=1}^{N}$ and a joint public key $pk = \sum_{i=1}^{N} pk_i$ under a shared common reference string (CRS). No trusted dealer ever possesses the combined secret key $sk = \sum_{i=1}^{N} sk_i$. Local neural network training executes in plaintext at each institution; \emph{only model update aggregation executes homomorphically}.
 
-Let $\text{Enc}_{pk}(\cdot)$ denote packed CKKS encryption across $B = \lceil P / s \rceil$ blocks of $s = N_{\text{poly}}/2$ slots. For each active block $b$, the coordinator evaluates:
+Let $\operatorname{Enc}_{pk}(\cdot)$ denote packed CKKS encryption across $B = \lceil P / s \rceil$ blocks, where $s = N_{\text{poly}} / 2$ is the slot capacity for polynomial ring dimension $N_{\text{poly}}$. For each active block $b$, the coordinator evaluates
 \begin{equation}
   \mathbf{c}_{\text{agg},b}^{(t)} = \bigoplus_{i=1}^{N} \left(p_i^{(t)} \odot \mathbf{c}_{i,b}^{(t)}\right),
+  \label{eq:heagg}
 \end{equation}
-where $\odot$ denotes ciphertext-by-plaintext scalar multiplication (\texttt{EvalMult}) and $\oplus$ denotes homomorphic addition (\texttt{EvalAdd}). Authorized institutions then compute partial decryptions:
+where $\odot$ represents ciphertext-by-plaintext scalar multiplication (\texttt{EvalMult}) and $\oplus$ represents homomorphic ciphertext addition (\texttt{EvalAdd}). Institutions then generate partial decryptions with smudging noise:
 \begin{equation}
-  d_{i,b}^{(t)} = \begin{cases}
-    \text{MultipartyDecryptLead}(\mathbf{c}_{\text{agg},b}^{(t)}, sk_1) & i = 1, \\
-    \text{MultipartyDecryptMain}(\mathbf{c}_{\text{agg},b}^{(t)}, sk_i) & i \ge 2,
+  d_{i,b}^{(t)} =
+  \begin{cases}
+    \operatorname{MultipartyDecryptLead}\!\left(\mathbf{c}_{\text{agg},b}^{(t)}, sk_1\right), & i = 1, \\
+    \operatorname{MultipartyDecryptMain}\!\left(\mathbf{c}_{\text{agg},b}^{(t)}, sk_i\right), & i \ge 2.
   \end{cases}
+  \label{eq:partdec}
 \end{equation}
-injecting smudging noise to protect key shares. Finally, $\text{MultipartyDecryptFusion}(\{d_{i,b}^{(t)}\}_{i=1}^{N})$ recovers the approximate aggregate update $\widehat{\Delta w}_b^{(t)}$. Approximation error is measured as:
+Combining all partial shares via $\operatorname{MultipartyDecryptFusion}(\{d_{i,b}^{(t)}\}_{i=1}^{N})$ yields the approximate aggregated update $\widehat{\Delta w}_{b}^{(t)}$. We quantify numerical approximation error element-wise as
 \begin{equation}
-  E = \left| \sum_{i=1}^{N} p_i \Delta w_i - \text{Decrypt}\!\left(\text{Eval}\!\left(\{\text{Enc}_{pk}(\Delta w_i)\}\right)\right) \right|.
+  E = \left| \sum_{i=1}^{N} p_i \Delta w_i - \operatorname{Decrypt}\!\left(\operatorname{Eval}\!\left(\{\operatorname{Enc}_{pk}(\Delta w_i)\}_{i=1}^{N}\right)\right) \right|.
+  \label{eq:err}
 \end{equation}
 
-\subsection{Multi-Objective Adaptive Optimisation}
-MK-FedSecure balances predictive loss, HE compute time, ciphertext upload volume, and privacy risk:
+\subsection{Adaptive Multi-Objective Optimisation}
+MK-FedSecure balances predictive loss, cryptographic compute cost, communication volume, and privacy risk through the multi-objective formulation:
 \begin{equation}
   \min_{\theta} \; J(\theta) = \lambda_1 L_{\text{task}}(\theta) + \lambda_2 C_{\text{HE}}(\theta) + \lambda_3 C_{\text{comm}}(\theta) + \lambda_4 R_{\text{privacy}}(\theta),
+  \label{eq:multiobj}
 \end{equation}
-subject to 128-bit lattice security ($\text{HEStd\_128\_classic}$), update norm clipping ($\|\Delta w_i\|_2 \le C$), and numerical precision bounds ($\|E\|_\infty < 10^{-5}$ at default parameters). In our implementation, $\theta$ governs active block ratio $\rho \in (0,1]$, proximal penalty $\mu$, clipping threshold $C$, and CKKS modulus settings.
+where $\lambda_1, \dots, \lambda_4 \ge 0$ denote trade-off weights, $L_{\text{task}}$ is validation prediction loss, $C_{\text{HE}}$ is cumulative HE latency, $C_{\text{comm}}$ is ciphertext upload volume, and $R_{\text{privacy}}$ reflects empirical leakage risk. Minimisation proceeds subject to 128-bit classical lattice security (\texttt{HEStd\_128\_classic}), norm clipping $\|\Delta w_i\|_2 \le C$, and bounded numerical error ($\|E\|_\infty < 10^{-5}$ at default parameters).
 
-\subsection{Threat Model and Security Comparison}
-We consider a semi-honest threat model with an \textbf{honest-but-curious coordinator}. The coordinator follows the protocol faithfully but attempts to inspect client updates. It holds \emph{no} secret key share and observes only CKKS ciphertexts. Participating institutions are semi-honest: they retain local raw data and secret share $sk_i$. Table~\ref{tab:threat} contrasts security properties across protocols. Homomorphic encryption does \emph{not} prevent malicious model poisoning, compromised local endpoints, or inference attacks executed against the released global model.
+\subsection{Threat Model and Security Assumptions}
+We adopt a semi-honest threat model with an \textbf{honest-but-curious coordinator}. The coordinator follows protocol steps correctly but attempts to infer client information from observed messages. It possesses no secret key share and views only CKKS ciphertexts during aggregation. Participating institutions are also semi-honest: each keeps raw records and its secret share $sk_i$ strictly local. Table~\ref{tab:threat} compares security properties across FedAvg, SecAgg, single-key HE, and MK-FedSecure. Encryption alone does not prevent malicious model poisoning, compromised endpoints, or inference attacks against the decrypted global model.
 
-\begin{table}[t]
+\begin{table}[htbp]
 \centering
-\caption{Threat Model Comparison Across Aggregation Protocols.}
+\caption{Threat Model Comparison Across Federated Aggregation Protocols.}
 \label{tab:threat}
-\scriptsize
+\small
 \begin{tabular}{@{}lcccc@{}}
 \toprule
-\textbf{Security Property} & \textbf{FedAvg} & \textbf{SecAgg} & \textbf{1-Key HE} & \textbf{MK-FedSec.} \\
+\textbf{Security Property} & \textbf{FedAvg} & \textbf{SecAgg} & \textbf{Single-Key HE} & \textbf{MK-FedSecure} \\
 \midrule
-Coordinator sees raw $\Delta w_i$ & Yes & No & No & No \\
-Single trusted key holder & N/A & No & Yes & \textbf{No} \\
-Key shares split across $N$ banks & No & N/A & No & \textbf{Yes} \\
-Single $sk_i$ decrypts aggregate & N/A & N/A & Yes & \textbf{No} \\
-Survives $25\%$--$50\%$ dropout & Yes & Complex & Yes & Yes$^\dagger$ \\
+Coordinator views raw $\Delta w_i$ & Yes & No & No & No \\
+Requires single trusted key holder & N/A & No & Yes & No \\
+Secret key split across $N$ institutions & No & N/A & No & Yes \\
+Single share $sk_i$ decrypts aggregate & N/A & N/A & Yes & No \\
+Tolerates 25\%--50\% client dropout & Yes & Complex & Yes & Yes$^\dagger$ \\
 Blocks global-model MIA & No & No & No & No \\
 \bottomrule
-\multicolumn{5}{@{}l}{$^\dagger$Requires active threshold-share committee for decryption in deployment.}
+\multicolumn{5}{@{}l}{\footnotesize $^\dagger$Deployment requires an active threshold decryption committee.}
 \end{tabular}
 \end{table}
 
 \section{Proposed MK-FedSecure Architecture}
-MK-FedSecure integrates six modular layers, illustrated in Fig.~\ref{fig:arch}. Plaintext local computation stays strictly inside each institution's boundary. Ciphertext operations span layers 3 and 4 inside the dashed 128-bit lattice boundary.
+MK-FedSecure organizes collaborative financial analytics into six integrated layers. Figure~\ref{fig:arch} illustrates the overall architecture, clearly separating local plaintext execution from the dashed OpenFHE Threshold Multiparty CKKS ciphertext boundary. Local data storage and neural network training remain inside Layer~1 and Layer~2. Only encrypted updates cross into Layer~3 and Layer~4, where the coordinator computes homomorphic sums without secret key material.
 
-\begin{figure}[t]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=\columnwidth]{fig01_architecture.pdf}
+  \includegraphics[width=0.96\textwidth]{fig01_architecture.png}
   \caption{Six-layer MK-FedSecure architecture distinguishing local plaintext domains, the OpenFHE Threshold Multiparty CKKS ciphertext boundary, and distributed decryption authority.}
   \label{fig:arch}
 \end{figure}
 
-Figure~\ref{fig:flwf} shows the multi-institution federated workflow across $N=8$ banks. Figure~\ref{fig:pipe} summarizes the end-to-end experimental and statistical validation pipeline.
+Figure~\ref{fig:flwf} depicts the multi-institution federated workflow across $N = 8$ simulated banks. Each bank retains private transactions and its secret key share while exchanging only packed ciphertexts with the coordinator. After homomorphic aggregation, all authorized shares participate in partial decryption fusion before the updated global model returns to the consortium.
 
-\begin{figure}[t]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=\columnwidth]{fig02_fl_workflow.pdf}
+  \includegraphics[width=0.95\textwidth]{fig02_fl_workflow.png}
   \caption{Multi-institution federated learning workflow with separated institutional key shares, ciphertext-only coordinator aggregation, and threshold decryption fusion.}
   \label{fig:flwf}
 \end{figure}
 
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\columnwidth]{fig07_end_to_end_pipeline.pdf}
-  \caption{End-to-end experimental pipeline from raw ULB card records through temporal splitting, encrypted federated training, attack evaluation, and statistical validation.}
-  \label{fig:pipe}
-\end{figure}
-
-\subsection{AR-FIN Deep Learning Feature Encoder}
-We design \textbf{AR-FIN} (Fig.~\ref{fig:arfin}) to maximize fraud discrimination while staying compact enough for fast CKKS packing. Given input $x \in \mathbb{R}^{33}$:
+Figure~\ref{fig:arfin} details the \textbf{AR-FIN} feature encoder used locally inside every institution. AR-FIN processes $d = 33$ standardized transaction features through five lightweight stages:
 \begin{itemize}
-  \item \textbf{Feature embedding:} Linear($33 \to 64$), LayerNorm, GELU.
-  \item \textbf{Residual blocks:} Two pre-norm blocks with skip connections, dropout ($0.2$), and GELU activations.
-  \item \textbf{Behaviour attention:} Squeeze-and-Excitation gating ($64 \to 16 \to 64$, Sigmoid) reweights latent channels per transaction.
-  \item \textbf{Anomaly branch:} A bottleneck autoencoder ($64 \to 16 \to 64$) outputs per-sample MSE reconstruction error $e(x)$, added as an auxiliary loss ($0.1 \cdot e$) and concatenated with the latent vector.
-  \item \textbf{Classification head:} LayerNorm, Linear($65 \to 32$), GELU, Dropout, Linear($32 \to 1$) trained with class-weighted binary focal loss ($\gamma = 2.0$).
+  \item \textbf{Feature embedding:} Linear($33 \to 64$), LayerNorm, and GELU projection.
+  \item \textbf{Residual blocks:} Two pre-norm residual blocks incorporating GELU activations, dropout ($0.2$), and identity skip connections.
+  \item \textbf{Behaviour attention:} An SE channel-gating module ($64 \to 16 \to 64$, Sigmoid) that adaptively weights latent transaction features.
+  \item \textbf{Anomaly branch:} A compact autoencoder ($64 \to 16 \to 64$) generating a per-sample mean squared error (MSE) score $e(x)$, weighted by $0.1$ in the auxiliary loss and concatenated with the latent representation.
+  \item \textbf{Classification head:} LayerNorm, Linear($65 \to 32$), GELU, dropout, and Linear($32 \to 1$) trained using class-weighted binary focal loss ($\gamma = 2.0$).
 \end{itemize}
-AR-FIN contains exactly \textbf{25,731 trainable parameters}, packing cleanly into four CKKS ciphertexts of $8{,}192$ slots each.
+AR-FIN contains exactly 25,731 trainable parameters. This compact footprint packs into four CKKS ciphertexts of $8{,}192$ slots each at ring dimension $16{,}384$, enabling rapid end-to-end encrypted aggregation.
 
-\begin{figure}[t]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=\columnwidth]{fig03_arfin_encoder.pdf}
-  \caption{AR-FIN deep feature encoder architecture combining residual blocks, Squeeze-and-Excitation behaviour attention, and an auxiliary reconstruction anomaly branch.}
+  \includegraphics[width=0.97\textwidth]{fig03_arfin_encoder.png}
+  \caption{AR-FIN deep feature encoder combining pre-norm residual blocks, Squeeze-and-Excitation behaviour attention, and an auxiliary reconstruction anomaly branch (25,731 parameters).}
   \label{fig:arfin}
 \end{figure}
 
-\subsection{Adaptive Block Scheduling and Client Weighting}
-Sending all four ciphertexts every round inflates upload volume. After three warmup rounds, MK-FedSecure activates $\rho = 50\%$ of packed blocks (2 of 4 ciphertexts) using a \emph{data-independent round-robin schedule} (Fig.~\ref{fig:encagg}). Deferred blocks stay in local residual feedback buffers $r_i$ and rejoin subsequent rounds. Because block indices depend solely on round number $t$, the schedule leaks zero information about gradient magnitudes or client data. For aggregation, MK-FedSecure applies bounded drift- and prevalence-aware weighting:
-\begin{equation}
-  p_i^{(t)} \propto \sqrt{n_i} \cdot \left(0.65 + 0.35 \frac{\log(1+f_i)}{\overline{\log(1+f)}}\right) \cdot \left(0.70 + 0.30 \frac{\tilde{\ell}_i^{-1}}{\overline{\tilde{\ell}^{-1}}}\right),
-\end{equation}
-where $n_i$ is local sample count, $f_i$ is local fraud count, and $\tilde{\ell}_i = \text{clip}(\ell_i, 0.15, 5.0)$ is local training loss.
-
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\columnwidth]{fig06_encrypted_aggregation.pdf}
-  \caption{Data-independent round-robin block scheduling with local residual error feedback, reducing active ciphertext blocks from 4 to 2 per round after warmup.}
-  \label{fig:encagg}
-\end{figure}
-
-\begin{algorithm}[t]
-\caption{MK-FedSecure Collaborative Training Protocol}
-\label{alg:mkfed}
-\begin{algorithmic}[1]
-\REQUIRE Institutions $1,\dots,N$, local datasets $\mathcal{D}_i$, rounds $T$, active block ratio $\rho$, clip norm $C$, proximal weight $\mu$
-\STATE Initialize OpenFHE CKKS context (\texttt{HEStd\_128\_classic}, $N_{\text{poly}}=16384$, $s=8192$)
-\STATE Execute interactive \texttt{MultipartyKeyGen} chain $\to$ shares $\{sk_i\}$, joint $pk$
-\STATE Initialize global AR-FIN weights $w^{(0)}$ and residuals $r_i \gets \mathbf{0}$
-\FOR{$t = 1$ to $T$}
-  \STATE Select active block set $\mathcal{B}^{(t)}$ (all blocks if $t \le 3$; round-robin $\lceil \rho B \rceil$ blocks otherwise)
-  \FOR{each participating institution $i$ in parallel}
-    \STATE Train AR-FIN locally on $\mathcal{D}_i$ with focal + anomaly + proximal ($\mu$) loss $\to w_i^{(t)}, \ell_i^{(t)}$
-    \STATE $\Delta w_i^{(t)} \gets \text{Clip}_C(w_i^{(t)} - w^{(t)}) + r_i$
-    \STATE Update residual $r_i$ for blocks $\notin \mathcal{B}^{(t)}$; zero blocks $\in \mathcal{B}^{(t)}$
-    \STATE Encrypt active blocks $\mathbf{c}_{i,b}^{(t)} \gets \text{Enc}_{pk}(\Delta w_{i,b}^{(t)})$
-  \ENDFOR
-  \STATE Compute normalized weights $p_i^{(t)}$
-  \STATE Coordinator computes $\mathbf{c}_{\text{agg},b}^{(t)} \gets \bigoplus_i (p_i^{(t)} \odot \mathbf{c}_{i,b}^{(t)})$ for $b \in \mathcal{B}^{(t)}$
-  \STATE Banks run \texttt{DecryptLead}/\texttt{DecryptMain} + \texttt{Fusion} $\to \widehat{\Delta w}_b^{(t)}$
-  \STATE Broadcast global update $w_b^{(t)} \gets w_b^{(t-1)} + \widehat{\Delta w}_b^{(t)}$
-\ENDFOR
-\end{algorithmic}
-\end{algorithm}
-
 \section{Cryptographic Design and Secure Aggregation}
-We implement the native cryptographic layer in C++17 linked directly against OpenFHE (\texttt{libOPENFHEcore}, \texttt{libOPENFHEpke}). Figure~\ref{fig:mkhe} shows the five-stage Threshold Multiparty CKKS protocol. Figure~\ref{fig:keys} depicts strict separation between institutional secret shares and public ciphertext material.
+The cryptographic backend is implemented in C++17 and linked directly against OpenFHE (\texttt{libOPENFHEcore} and \texttt{libOPENFHEpke}). Figure~\ref{fig:mkhe} outlines the five-stage Threshold Multiparty CKKS protocol executed in every federated run. The protocol begins with CRS context setup, proceeds through interactive key generation and packed encryption, evaluates weighted sums homomorphically, and concludes with noise-flooded threshold decryption.
 
-\begin{figure}[t]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=\columnwidth]{fig04_mkhe_workflow.pdf}
+  \includegraphics[width=0.95\textwidth]{fig04_mkhe_workflow.png}
   \caption{Five-stage OpenFHE Threshold Multiparty CKKS workflow executing interactive key generation, packed encryption, homomorphic weighted aggregation, and noise-flooded threshold decryption.}
   \label{fig:mkhe}
 \end{figure}
 
-\begin{figure}[t]
+Figure~\ref{fig:keys} highlights strict isolation between secret key shares and public cryptographic material. Secret shares $sk_i$ never leave their originating institutions. Each institution releases only a partial decryption share $d_{i,b}^{(t)}$ containing smudging noise. Default parameters enforce the Homomorphic Encryption Standard 128-bit classical security level: polynomial ring dimension $N_{\text{poly}} = 16{,}384$, slot capacity $s = 8{,}192$, scaling modulus $50$ bits, first modulus $60$ bits, multiplicative depth $1$, \texttt{FLEXIBLEAUTO} rescaling, \texttt{HYBRID} key switching, and \texttt{UNIFORM\_TERNARY} secret keys. Automated unit tests verified both threshold decryption correctness ($\max |E| < 10^{-5}$) and complete failure of single-share unauthorized decryption ($\text{wrong\_key\_max\_err} = 10^{30}$).
+
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=\columnwidth]{fig05_key_ciphertext.pdf}
-  \caption{Key-share isolation and ciphertext interaction diagram. Secret shares $sk_i$ never leave their originating institution.}
+  \includegraphics[width=0.92\textwidth]{fig05_key_ciphertext.png}
+  \caption{Key-share isolation and ciphertext interaction diagram demonstrating that individual secret shares remain strictly local and cannot decrypt aggregates alone.}
   \label{fig:keys}
 \end{figure}
 
-Default cryptographic parameters satisfy the Homomorphic Encryption Standard 128-bit classical security level: polynomial ring dimension $N_{\text{poly}} = 16{,}384$, slot capacity $s = 8{,}192$, scaling modulus $50$ bits, first modulus $60$ bits, multiplicative depth $1$, \texttt{FLEXIBLEAUTO} rescaling, \texttt{HYBRID} key switching, and \texttt{UNIFORM\_TERNARY} secret keys. Every call in our federated experiments invokes the compiled C++ OpenFHE binary directly and updates PyTorch weights with the genuine decrypted float64 vector. Automated unit tests verify two invariants: (i) exactness of threshold decryption ($\max |E| < 10^{-5}$), and (ii) failure of unauthorized single-share decryption ($\text{wrong\_key\_max\_err} = 10^{30}$).
+Transmitting all four ciphertexts in every communication round inflates upload bandwidth. After three warmup rounds, MK-FedSecure activates $\rho = 50\%$ of packed blocks (two of four ciphertexts) under a \emph{data-independent round-robin schedule}, shown in Figure~\ref{fig:encagg}. Deferred blocks remain in local residual feedback buffers $r_i$ and rejoin later rounds. Because active block indices depend solely on round number $t$, the schedule discloses no information about gradient magnitudes or local transaction patterns.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{fig06_encrypted_aggregation.png}
+  \caption{Adaptive data-independent round-robin block scheduling with local residual error feedback, reducing active ciphertext transmissions from four blocks to two per round after warmup.}
+  \label{fig:encagg}
+\end{figure}
+
+For client aggregation, MK-FedSecure computes bounded drift- and prevalence-aware weights:
+\begin{equation}
+  p_i^{(t)} \propto \sqrt{n_i} \cdot \left(0.65 + 0.35 \frac{\log(1 + f_i)}{\overline{\log(1 + f)}}\right) \cdot \left(0.70 + 0.30 \frac{\tilde{\ell}_i^{-1}}{\overline{\tilde{\ell}^{-1}}}\right),
+  \label{eq:weights}
+\end{equation}
+where $n_i$ is the local sample count, $f_i$ is the local fraud count, and $\tilde{\ell}_i = \operatorname{clip}(\ell_i, 0.15, 5.0)$ is the bounded local training loss. Algorithm~\ref{alg:mkfed} summarizes the complete collaborative training cycle.
+
+\begin{algorithm}[htbp]
+\caption{MK-FedSecure Collaborative Training Protocol}
+\label{alg:mkfed}
+\begin{algorithmic}[1]
+\REQUIRE Institutions $1,\dots,N$, local datasets $\mathcal{D}_i$, rounds $T$, active block ratio $\rho$, clip norm $C$, proximal penalty $\mu$
+\STATE Initialize OpenFHE CKKS context (\texttt{HEStd\_128\_classic}, $N_{\text{poly}} = 16{,}384$, $s = 8{,}192$)
+\STATE Execute interactive \texttt{MultipartyKeyGen} chain to produce shares $\{sk_i\}$ and joint $pk$
+\STATE Initialize global AR-FIN weights $w^{(0)}$ and residual buffers $r_i \gets \mathbf{0}$
+\FOR{$t = 1$ to $T$}
+  \STATE Select active block set $\mathcal{B}^{(t)}$ (all blocks if $t \le 3$; round-robin $\lceil \rho B \rceil$ blocks otherwise)
+  \FOR{each participating institution $i$ in parallel}
+    \STATE Train AR-FIN locally on $\mathcal{D}_i$ with focal, anomaly, and proximal ($\mu$) loss to obtain $w_i^{(t)}, \ell_i^{(t)}$
+    \STATE $\Delta w_i^{(t)} \gets \operatorname{Clip}_{C}(w_i^{(t)} - w^{(t-1)}) + r_i$
+    \STATE Store deferred blocks ($\notin \mathcal{B}^{(t)}$) in $r_i$ and reset active blocks ($\in \mathcal{B}^{(t)}$) to zero
+    \STATE Encrypt active blocks $\mathbf{c}_{i,b}^{(t)} \gets \operatorname{Enc}_{pk}(\Delta w_{i,b}^{(t)})$
+  \ENDFOR
+  \STATE Compute normalized aggregation weights $p_i^{(t)}$ using Eq.~\eqref{eq:weights}
+  \STATE Coordinator evaluates $\mathbf{c}_{\text{agg},b}^{(t)} \gets \bigoplus_i (p_i^{(t)} \odot \mathbf{c}_{i,b}^{(t)})$ for each $b \in \mathcal{B}^{(t)}$
+  \STATE Institutions execute \texttt{DecryptLead}, \texttt{DecryptMain}, and \texttt{Fusion} to recover $\widehat{\Delta w}_{b}^{(t)}$
+  \STATE Update and broadcast active global parameter blocks $w_b^{(t)} \gets w_b^{(t-1)} + \widehat{\Delta w}_{b}^{(t)}$
+\ENDFOR
+\end{algorithmic}
+\end{algorithm}
 
 \section{Dataset and Experimental Methodology}
-\subsection{Dataset Selection and Cleaning}
-We use the authentic ULB European Credit Card Fraud Detection dataset from OpenML (ID~1597, public license) \cite{dalpozzolo2018credit}. The raw file contains 284,807 transactions and 31 columns (492 frauds, $0.1727\%$), with zero missing values. We first remove \textbf{1,081 exact duplicate rows} to prevent leakage, leaving 283,726 unique records (473 frauds). Following the 150,000--200,000 target range, we draw a deterministic stratified sample of \textbf{180,000 unique authentic transactions} (300 frauds, $0.1667\%$). No synthetic records are added.
+\subsection{Data Source, Cleaning, and Temporal Splitting}
+Figure~\ref{fig:pipe} outlines the end-to-end experimental workflow from raw transaction ingestion to statistical validation. We used the publicly licensed ULB European Credit Card Fraud Detection dataset retrieved from OpenML (ID~1597)~\cite{dalpozzolo2018credit}. The original file contained 284,807 transactions across 31 columns (492 frauds, $0.1727\%$), with zero missing values. To eliminate train--test leakage, we removed 1,081 exact duplicate rows, yielding 283,726 unique records (473 frauds). We then drew a deterministic stratified sample of \textbf{180,000 unique authentic transactions} (300 frauds, $0.1667\%$) with no synthetic records added.
 
-We sort selected transactions chronologically by \texttt{Time} and apply a strict temporal split:
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{fig07_end_to_end_pipeline.png}
+  \caption{End-to-end experimental pipeline spanning raw ULB card data cleaning, strict temporal splitting, encrypted federated training, attack evaluation, and statistical testing.}
+  \label{fig:pipe}
+\end{figure}
+
+Selected records were sorted chronologically by \texttt{Time} and partitioned using a strict temporal split:
 \begin{itemize}
-  \item \textbf{Train (70\%):} 125,999 records, 223 frauds ($0.1770\%$).
-  \item \textbf{Validation (15\%):} 27,000 records, 36 frauds ($0.1333\%$).
-  \item \textbf{Test (15\%):} 27,001 records, 41 frauds ($0.1518\%$).
+  \item \textbf{Training set (70\%):} 125,999 records containing 223 frauds ($0.1770\%$).
+  \item \textbf{Validation set (15\%):} 27,000 records containing 36 frauds ($0.1333\%$).
+  \item \textbf{Test set (15\%):} 27,001 records containing 41 frauds ($0.1518\%$), strictly later in time.
 \end{itemize}
-We engineer three stateless features: $\log(1+\text{Amount})$, $\sin(2\pi (\text{Time} \bmod 86400)/86400)$, and $\cos(2\pi (\text{Time} \bmod 86400)/86400)$, yielding 33 inputs. \texttt{StandardScaler} fits strictly on the training split.
+We constructed three stateless features: $\log(1 + \text{Amount})$, $\sin(2\pi(\text{Time} \bmod 86{,}400)/86{,}400)$, and $\cos(2\pi(\text{Time} \bmod 86{,}400)/86{,}400)$, yielding 33 input features. \texttt{StandardScaler} was fit exclusively on the training split and applied unchanged to validation and test splits.
 
-\subsection{Federated Partitioning}
-We simulate $N=8$ independent banks under three regimes: IID stratified splitting, non-IID Dirichlet ($\alpha=0.5$) combined with covariate sorting on transaction amount and \texttt{V1}, and severe non-IID ($\alpha=0.2$). Under $\alpha=0.5$, bank volumes span 3,281 to 31,205 records and fraud counts span 2 to 74 transactions, mimicking boutique banks, large retail banks, and high-risk payment processors.
+\subsection{Federated Partitioning and Experimental Setup}
+We simulated $N = 8$ independent institutions under three regimes: IID stratified partitioning, non-IID Dirichlet ($\alpha = 0.5$) combined with covariate sorting on transaction amount and \texttt{V1}, and severe non-IID ($\alpha = 0.2$). Under $\alpha = 0.5$, institutional dataset sizes ranged from 3,281 to 31,205 transactions and fraud counts ranged from 2 to 74, capturing realistic differences among small boutique banks, large retail banks, and high-risk payment processors.
 
-\subsection{Training and Evaluation Protocol}
-All federated experiments run 15 communication rounds with 2 local epochs, AdamW ($\text{lr}=1.2\times 10^{-3}$, weight decay $10^{-4}$), and batch size $1{,}024$ across 3 seeds ($42, 123, 2026$). Classification thresholds are calibrated strictly on the validation split to maximize fraud F1, then applied unchanged to the unseen future test split. We report PR-AUC, ROC-AUC, fraud F1, precision, recall, MCC, total upload MB, and actual OpenFHE crypto runtime. Statistical validation uses stratified paired bootstrap confidence intervals ($1{,}000$ resamples), Friedman omnibus testing, and Wilcoxon signed-rank testing.
+All federated protocols ran for 15 communication rounds with 2 local epochs, AdamW optimization ($\text{lr} = 1.2 \times 10^{-3}$, weight decay $10^{-4}$), and batch size $1{,}024$ across three random seeds ($42$, $123$, and $2026$). Classification thresholds were selected strictly on the validation split to maximize fraud-class F1-score, then applied unchanged to the held-out future test split. Statistical evaluation used stratified paired bootstrap confidence intervals ($1{,}000$ resamples), the Friedman omnibus test, and the Wilcoxon signed-rank test.
 
 \section{Experimental Results and Benchmark Comparison}
-\subsection{Centralised and Local-Only Benchmarks}
-Table~\ref{tab:centralised} summarizes centralised reference models trained on pooled data. Tree ensembles and neural MLPs achieve strong PR-AUC ($0.8001$--$0.8189$). The unsupervised autoencoder trails ($0.2669$ PR-AUC) because reconstruction error alone conflates legitimate high-value outliers with fraud. Local-only AR-FIN models trained separately at each of the eight non-IID banks yield PR-AUC between $0.7373$ (low-fraud bank with $f=2$) and $0.8078$ (mean $0.7858$), confirming the value of collaborative learning.
+\subsection{Centralised and Local-Only Performance}
+Table~\ref{tab:centralised} presents results for centralised benchmark models trained on the pooled training set. Random Forest achieved the highest PR-AUC ($0.8189$), while FT-Transformer achieved the highest ROC-AUC ($0.9876$) and Logistic Regression achieved the highest fraud F1-score ($0.8684$) and Matthews Correlation Coefficient (MCC, $0.8710$). The unsupervised autoencoder scored $0.2669$ PR-AUC because reconstruction error alone conflates legitimate high-value outliers with fraud. Local-only AR-FIN models trained independently at each non-IID institution attained PR-AUC values between $0.7373$ (low-fraud institution with $f = 2$) and $0.8078$ (mean $0.7858$), highlighting the benefit of cross-institution collaboration.
 
-\begin{table}[t]
+\begin{table}[htbp]
 \centering
-\caption{Centralised Benchmark Results on Held-Out Future Test Set ($n=27{,}001$).}
+\caption{Centralised Benchmark Results on the Held-Out Future Test Set ($n = 27{,}001$).}
 \label{tab:centralised}
-\scriptsize
+\small
 \begin{tabular}{@{}lcccc@{}}
 \toprule
 \textbf{Model} & \textbf{PR-AUC} & \textbf{ROC-AUC} & \textbf{Fraud F1} & \textbf{MCC} \\
 \midrule
-Logistic Regression & 0.7754 & 0.9828 & \textbf{0.8684} & \textbf{0.8710} \\
-Random Forest & \textbf{0.8189} & 0.9538 & 0.8217 & 0.8217 \\
+Logistic Regression & 0.7754 & 0.9828 & 0.8684 & 0.8710 \\
+Random Forest & 0.8189 & 0.9538 & 0.8217 & 0.8217 \\
 XGBoost & 0.8072 & 0.9840 & 0.8193 & 0.8220 \\
 LightGBM & 0.8001 & 0.9837 & 0.8104 & 0.8131 \\
-Autoencoder (unsup.) & 0.2669 & 0.9130 & 0.4706 & 0.4701 \\
+Autoencoder (unsupervised) & 0.2669 & 0.9130 & 0.4706 & 0.4701 \\
 SimpleMLP & 0.8162 & 0.9753 & 0.8459 & 0.8499 \\
-FT-Transformer & 0.7831 & \textbf{0.9876} & 0.7805 & 0.7802 \\
+FT-Transformer & 0.7831 & 0.9876 & 0.7805 & 0.7802 \\
 Centralised AR-FIN & 0.7984 & 0.9411 & 0.7936 & 0.7943 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \subsection{Federated and Cryptographic Protocol Comparison}
-Table~\ref{tab:fl} presents the core three-seed comparison on non-IID ($\alpha=0.5$, $N=8$) institutions. Every HE row executes genuine OpenFHE CKKS encryption, homomorphic aggregation, and decryption in-the-loop.
+Table~\ref{tab:fl} compares seven federated protocols across three seeds on the non-IID ($\alpha = 0.5$, $N = 8$) partition. All HE experiments executed genuine OpenFHE CKKS encryption, homomorphic weighted summation, and decryption directly within each training round.
 
-\begin{table}[t]
+\begin{table}[htbp]
 \centering
-\caption{Federated Protocol Comparison (Non-IID $\alpha=0.5$, $N=8$, 3 Seeds, 15 Rounds).}
+\caption{Federated Protocol Comparison (Non-IID $\alpha = 0.5$, $N = 8$, Three Seeds, 15 Rounds).}
 \label{tab:fl}
-\scriptsize
+\small
 \begin{tabular}{@{}lccccc@{}}
 \toprule
-\textbf{Protocol} & \textbf{PR-AUC} & \textbf{ROC-AUC} & \textbf{F1} & \textbf{Comm} & \textbf{HE (s)} \\
+\textbf{Protocol} & \textbf{PR-AUC (Mean $\pm$ SD)} & \textbf{ROC-AUC} & \textbf{Fraud F1} & \textbf{Upload (MB)} & \textbf{HE Time (s)} \\
 \midrule
-FedAvg & 0.7954$\pm$.021 & 0.9593 & 0.8547 & 11.78 MB & 0.00 \\
-FedProx & 0.8163$\pm$.009 & 0.9615 & \textbf{0.8585} & 11.78 MB & 0.00 \\
-SCAFFOLD & 0.7886$\pm$.029 & 0.9598 & 0.8445 & 11.78 MB & 0.00 \\
-SecAgg & 0.7960$\pm$.021 & 0.9594 & 0.8547 & 23.56 MB & 0.04 \\
-SingleKey-CKKS & 0.7954$\pm$.021 & 0.9593 & 0.8547 & 240.40 MB & 1.01 \\
-Threshold-MK-CKKS & 0.7960$\pm$.021 & 0.9593 & 0.8547 & 240.40 MB & 3.22 \\
-\textbf{MK-FedSecure} & \textbf{0.8167$\pm$.010} & \textbf{0.9647} & \textbf{0.8585} & \textbf{144.24 MB} & \textbf{1.93} \\
+FedAvg & $0.7954 \pm 0.0212$ & 0.9593 & 0.8547 & 11.78 & 0.00 \\
+FedProx & $0.8163 \pm 0.0090$ & 0.9615 & 0.8585 & 11.78 & 0.00 \\
+SCAFFOLD & $0.7886 \pm 0.0292$ & 0.9598 & 0.8445 & 11.78 & 0.00 \\
+SecAgg & $0.7960 \pm 0.0208$ & 0.9594 & 0.8547 & 23.56 & 0.04 \\
+SingleKey-CKKS & $0.7954 \pm 0.0212$ & 0.9593 & 0.8547 & 240.40 & 1.01 \\
+Threshold-MK-CKKS & $0.7960 \pm 0.0208$ & 0.9593 & 0.8547 & 240.40 & 3.22 \\
+MK-FedSecure & $0.8167 \pm 0.0095$ & 0.9647 & 0.8585 & 144.24 & 1.93 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Two findings stand out. First, SingleKey-CKKS reproduces plaintext FedAvg to four decimal places ($0.7954$ PR-AUC, $0.8547$ F1), proving that CKKS approximation noise causes zero predictive loss. Second, MK-FedSecure achieves the highest PR-AUC ($0.8167$), ROC-AUC ($0.9647$), and MCC ($0.8623$) among all federated protocols while cutting ciphertext upload by \textbf{40.0\%} (240.40 to 144.24~MB) and OpenFHE runtime by \textbf{40.1\%} (3.22 to 1.93~s) relative to naive Threshold-MK-CKKS. Notably, MK-FedSecure also outperforms centralised AR-FIN ($0.7984$ PR-AUC, $0.9411$ ROC-AUC) because federated aggregation regularizes optimization across heterogeneous time windows.
+SingleKey-CKKS reproduced plaintext FedAvg to four decimal places ($0.7954$ PR-AUC and $0.8547$ fraud F1), confirming that CKKS approximate arithmetic introduces negligible predictive degradation. MK-FedSecure achieved the highest PR-AUC ($0.8167$), ROC-AUC ($0.9647$), and fraud F1 ($0.8585$, tied with FedProx) among all federated protocols. Relative to naive Threshold-MK-CKKS, MK-FedSecure reduced ciphertext upload volume by $40.0\%$ (from 240.40 to 144.24~MB) and cut OpenFHE runtime by $40.1\%$ (from 3.22 to 1.93~s). It also surpassed centralised AR-FIN ($0.7984$ PR-AUC and $0.9411$ ROC-AUC), reflecting the regularizing effect of federated aggregation across heterogeneous partitions.
 
-Figures~\ref{fig:conv}--\ref{fig:cm} visualize convergence, ROC curves, Precision-Recall curves, and the MK-FedSecure confusion matrix (seed 42: 33 TP, 3 FP, 26,957 TN, 8 FN; FPR $= 0.011\%$).
+Figure~\ref{fig:conv} illustrates validation PR-AUC and fraud F1 convergence over 15 communication rounds. MK-FedSecure and FedProx converge smoothly and stabilize earlier than SCAFFOLD and plain FedAvg. Figure~\ref{fig:roc} displays ROC curves on the strictly held-out future test set, and Figure~\ref{fig:pr} shows Precision-Recall curves suited to the $0.1518\%$ test fraud prevalence. Figure~\ref{fig:cm} presents the MK-FedSecure confusion matrix for seed~42: 33 true positives, 3 false positives, 26,957 true negatives, and 8 false negatives, corresponding to a false positive rate (FPR) of $0.011\%$.
 
-\begin{figure}[t]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=\columnwidth]{fig08_convergence.pdf}
-  \caption{Validation PR-AUC and fraud F1 convergence over 15 federated rounds across all compared protocols.}
+  \includegraphics[width=0.95\textwidth]{fig08_convergence.png}
+  \caption{Validation PR-AUC and fraud-class F1 convergence over 15 federated rounds across all compared protocols.}
   \label{fig:conv}
 \end{figure}
 
-\begin{figure}[t]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.92\columnwidth]{fig09_roc_curves.pdf}
-  \caption{ROC curves on the strictly held-out future test set ($n=27{,}001$).}
+  \includegraphics[width=0.72\textwidth]{fig09_roc_curves.png}
+  \caption{ROC curves evaluated on the held-out future test set ($n = 27{,}001$).}
   \label{fig:roc}
 \end{figure}
 
-\begin{figure}[t]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.92\columnwidth]{fig10_pr_curves.pdf}
-  \caption{Precision-Recall curves highlighting imbalanced fraud detection performance ($0.152\%$ test prevalence).}
+  \includegraphics[width=0.72\textwidth]{fig10_pr_curves.png}
+  \caption{Precision-Recall curves reflecting imbalanced fraud detection performance ($0.1518\%$ test prevalence).}
   \label{fig:pr}
 \end{figure}
 
-\begin{figure}[t]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.80\columnwidth]{fig11_confusion_matrix.pdf}
-  \caption{MK-FedSecure confusion matrix on the unseen future test set (only 3 false positives out of 26,960 legitimate transactions).}
+  \includegraphics[width=0.58\textwidth]{fig11_confusion_matrix.png}
+  \caption{MK-FedSecure confusion matrix on the held-out future test set (seed 42: 33 TP, 3 FP, 26,957 TN, 8 FN).}
   \label{fig:cm}
 \end{figure}
 
 \subsection{Statistical Validation}
-Paired bootstrap testing on the test set confirms that MK-FedSecure significantly outperforms FedAvg ($\Delta\text{PR-AUC} = +0.0276$, 95\% CI $[+0.0015, +0.0680]$, $p = 0.020$) and naive Threshold-MK-CKKS ($\Delta\text{PR-AUC} = +0.0276$, $p = 0.020$). Relative to plaintext FedProx, MK-FedSecure shows an insignificant PR-AUC difference ($\Delta = -0.0008$, $p = 0.850$) and a statistically significant ROC-AUC gain ($\Delta = +0.0063$, 95\% CI $[+0.0009, +0.0148]$, $p = 0.002$) while providing distributed cryptographic protection. Relative to centralised AR-FIN, ROC-AUC improves significantly ($\Delta = +0.0762$, $p < 0.001$). Across 3 seed blocks, the Friedman omnibus test gives $\chi^2 = 9.29$ ($p = 0.158$) and Wilcoxon signed-rank against FedAvg gives $W = 0.0$ ($p = 0.250$, the minimum attainable value for $n=3$).
+Paired bootstrap testing confirmed statistically significant PR-AUC gains for MK-FedSecure over FedAvg ($\Delta\text{PR-AUC} = +0.0276$, 95\% CI $[+0.0015, +0.0680]$, $p = 0.020$) and over naive Threshold-MK-CKKS ($\Delta\text{PR-AUC} = +0.0276$, 95\% CI $[+0.0015, +0.0680]$, $p = 0.020$). Compared with plaintext FedProx, the PR-AUC difference was statistically insignificant ($\Delta = -0.0008$, 95\% CI $[-0.0099, +0.0078]$, $p = 0.850$), whereas ROC-AUC improved significantly ($\Delta = +0.0063$, 95\% CI $[+0.0009, +0.0148]$, $p = 0.002$). Compared with centralised AR-FIN, MK-FedSecure improved ROC-AUC significantly ($\Delta = +0.0762$, 95\% CI $[+0.0181, +0.1492]$, $p < 0.001$). Across three seed blocks, the Friedman omnibus test yielded $\chi^2 = 9.29$ ($p = 0.158$) and the Wilcoxon signed-rank test against FedAvg yielded $W = 0.0$ ($p = 0.250$, the minimum attainable two-sided $p$-value for $n = 3$). We report these seed-level results as exploratory due to the small block count.
 
-\subsection{Cryptographic Performance and Scalability}
-Table~\ref{tab:crypto} reports the OpenFHE Threshold Multiparty CKKS parameter sweep ($N=8$, 25,731 parameters, \texttt{HEStd\_128\_classic}). Increasing ring dimension from $8{,}192$ to $32{,}768$ improves precision by six orders of magnitude ($1.03\times 10^{-3}$ to $4.04\times 10^{-9}$) while keeping round latency near $215$--$219$~ms. Figures~\ref{fig:helat}--\ref{fig:scale} show latency breakdowns, communication totals, the accuracy-cost Pareto trade-off, and linear $O(N)$ scaling from $N=2$ ($55.8$~ms, $4.2$~MB) to $N=12$ ($318.5$~ms, $25.2$~MB).
+\subsection{Cryptographic Performance, Communication, and Scalability}
+Table~\ref{tab:crypto} summarizes the OpenFHE Threshold Multiparty CKKS parameter sweep ($N = 8$, 25,731 parameters, \texttt{HEStd\_128\_classic}). Increasing polynomial ring dimension from $8{,}192$ to $32{,}768$ reduced maximum approximation error by six orders of magnitude (from $1.03 \times 10^{-3}$ to $4.04 \times 10^{-9}$) while maintaining round latency between $180.8$ and $241.9$~ms.
 
-\begin{table}[t]
+\begin{table}[htbp]
 \centering
-\caption{OpenFHE Threshold MK-CKKS Parameter Sensitivity ($N=8$, 25,731 Params).}
+\caption{OpenFHE Threshold Multiparty CKKS Parameter Sensitivity ($N = 8$, 25,731 Parameters).}
 \label{tab:crypto}
-\scriptsize
+\small
 \begin{tabular}{@{}cccccc@{}}
 \toprule
-$N_{\text{poly}}$ & \textbf{Scale} & \textbf{Depth} & \textbf{Round (ms)} & \textbf{CT (KB)} & \textbf{Max $|E|$} \\
+$N_{\text{poly}}$ & \textbf{Scale (bits)} & \textbf{Depth} & \textbf{Round Latency (ms)} & \textbf{Ciphertext (KB)} & \textbf{Max $|E|$} \\
 \midrule
-8,192 & 40 & 1 & 180.8 & 257 & $1.03\times 10^{-3}$ \\
-16,384 & 50 & 1 & 215.3 & 513 & $1.43\times 10^{-6}$ \\
-16,384 & 50 & 2 & 241.9 & 769 & $1.40\times 10^{-6}$ \\
-32,768 & 59 & 1 & 218.5 & 1,025 & $4.04\times 10^{-9}$ \\
+8,192 & 40 & 1 & 180.8 & 257 & $1.03 \times 10^{-3}$ \\
+16,384 & 50 & 1 & 215.3 & 513 & $1.43 \times 10^{-6}$ \\
+16,384 & 50 & 2 & 241.9 & 769 & $1.40 \times 10^{-6}$ \\
+32,768 & 59 & 1 & 218.5 & 1,025 & $4.04 \times 10^{-9}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\begin{figure}[t]
+Figure~\ref{fig:helat} compares encryption, evaluation, and decryption latency per round across SecAgg, SingleKey-CKKS, and Threshold Multiparty CKKS for $N = 8$. Partial decryption with smudging noise accounted for the largest share of Threshold Multiparty CKKS runtime. Figure~\ref{fig:comm} compares total client-to-coordinator upload volume across 15 rounds, highlighting the $40.0\%$ bandwidth reduction achieved by block scheduling. Figure~\ref{fig:pareto} plots mean test PR-AUC against upload volume and cumulative OpenFHE runtime, illustrating the improved accuracy-versus-cost operating point of MK-FedSecure. Figure~\ref{fig:het} compares IID, moderate non-IID ($\alpha = 0.5$), and severe non-IID ($\alpha = 0.2$) regimes, where MK-FedSecure maintained PR-AUC values of $0.8138$, $0.8090$, and $0.8043$. Under random client dropout ($0\%$, $25\%$, and $50\%$), PR-AUC stayed stable ($0.8090$, $0.8054$, and $0.8096$), although fraud F1 dropped to $0.7945$ at $50\%$ dropout.
+
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.92\columnwidth]{fig12_he_latency.pdf}
-  \caption{Latency breakdown per aggregation round across SecAgg, Single-Key CKKS, and Threshold Multiparty CKKS ($N=8$).}
+  \includegraphics[width=0.78\textwidth]{fig12_he_latency.png}
+  \caption{Per-round cryptographic latency breakdown across SecAgg, SingleKey-CKKS, and Threshold Multiparty CKKS ($N = 8$, 25,731 parameters).}
   \label{fig:helat}
 \end{figure}
 
-\begin{figure}[t]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=\columnwidth]{fig13_comm_overhead.pdf}
+  \includegraphics[width=0.86\textwidth]{fig13_comm_overhead.png}
   \caption{Total client-to-coordinator upload volume over 15 federated rounds.}
   \label{fig:comm}
 \end{figure}
 
-\begin{figure}[t]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.92\columnwidth]{fig14_accuracy_vs_he_cost.pdf}
-  \caption{Test PR-AUC versus total upload communication and cumulative OpenFHE runtime (mean across 3 seeds).}
+  \includegraphics[width=0.76\textwidth]{fig14_accuracy_vs_he_cost.png}
+  \caption{Mean test PR-AUC versus total upload communication and cumulative OpenFHE runtime across three seeds.}
   \label{fig:pareto}
 \end{figure}
 
-\begin{figure}[t]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=\columnwidth]{fig18_client_scalability.pdf}
-  \caption{Linear scaling of Threshold Multiparty CKKS round latency and ciphertext upload volume from $N=2$ to $N=12$ institutions.}
-  \label{fig:scale}
-\end{figure}
-
-\subsection{Heterogeneity and Client Dropout}
-Figure~\ref{fig:het} evaluates robustness across IID, non-IID ($\alpha=0.5$), and severe non-IID ($\alpha=0.2$) splits. MK-FedSecure remains competitive across all regimes ($0.8138$, $0.8090$, and $0.8043$ PR-AUC). Under random client dropout ($0\%$, $25\%$, $50\%$), PR-AUC stays remarkably stable ($0.8090$, $0.8054$, $0.8096$), although fraud F1 declines at $50\%$ dropout ($0.7945$).
-
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=0.96\columnwidth]{fig15_iid_vs_noniid.pdf}
-  \caption{PR-AUC comparison under IID, moderate non-IID ($\alpha=0.5$), and severe non-IID ($\alpha=0.2$) partitioning.}
+  \includegraphics[width=0.84\textwidth]{fig15_iid_vs_noniid.png}
+  \caption{Test PR-AUC across IID, moderate non-IID ($\alpha = 0.5$), and severe non-IID ($\alpha = 0.2$) institutional partitioning.}
   \label{fig:het}
 \end{figure}
 
-\section{Security and Privacy Evaluation}
-Encryption completely blocks raw update inspection by the honest-but-curious coordinator. Unlike plaintext FedAvg (coordinator cosine similarity $= 1.0$ with individual update), MK-FedSecure reveals only CKKS polynomial ciphertexts. An unauthorized single key share produces decryption error $10^{30}$ (complete failure).
+\section{Ablation, Privacy, and Scalability Analysis}
+\subsection{Component Ablation}
+Table~\ref{tab:abl} and Figure~\ref{fig:abl} quantify the effect of removing individual AR-FIN and MK-FedSecure components (seed~42, live OpenFHE). Disabling block scheduling increased upload volume by $+66.7\%$ (from 144.2 to 240.4~MB) and HE time by $+64.9\%$ (from 1.94 to 3.20~s) without improving PR-AUC ($0.8085$). Removing the proximal penalty produced the largest PR-AUC decline ($-0.0254$), followed by removing residual blocks ($-0.0233$). Removing SE behaviour attention lowered fraud F1 by $0.0217$, while removing the anomaly branch lowered PR-AUC by $0.0056$ and fraud F1 by $0.0109$. Removing adaptive weighting yielded identical single-seed test metrics on this split, indicating that proximal regularization and block scheduling drove the primary gains.
 
-However, empirical membership inference attacks (MIA) expose an essential limitation (Fig.~\ref{fig:mia}). Using a loss-threshold attacker over 5,000 training members and 5,000 unseen test non-members, MK-FedSecure exhibits MIA AUC $= 0.7034$ (advantage $0.4069$), comparable to FedAvg ($0.6188$). Homomorphic encryption secures \emph{aggregation confidentiality}; it does \emph{not} prevent inference against the decrypted global model. Interestingly, naive Gaussian DP perturbations ($\sigma=0.02, 0.05$) shifted loss calibration under temporal shift rather than driving MIA AUC to $0.50$, while reducing fraud F1 to $0.7711$ at $\sigma=0.02$. Properly calibrated R\'enyi DP accounting remains necessary when formal record-level privacy bounds are required.
-
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\columnwidth]{fig17_mia_evaluation.pdf}
-  \caption{Empirical loss-threshold Membership Inference Attack (MIA) AUC and advantage across centralised and federated configurations.}
-  \label{fig:mia}
-\end{figure}
-
-\section{Ablation and Sensitivity Analysis}
-Table~\ref{tab:abl} and Fig.~\ref{fig:abl} quantify each component's contribution (seed 42, live OpenFHE). Removing block scheduling increases upload volume by $+66.7\%$ (144.2 to 240.4~MB) and HE time by $+64.9\%$ (1.94 to 3.20~s) with no PR-AUC gain ($0.8085$). Removing the proximal term causes the largest PR-AUC drop ($-0.0254$), followed by removing residual blocks ($-0.0233$). Removing SE attention lowers fraud F1 by $0.0217$, while removing the anomaly branch lowers PR-AUC by $0.0056$ and F1 by $0.0109$. Adaptive weighting produced identical single-seed test metrics in this split, demonstrating that the proximal term and block scheduling drive most observed gains.
-
-\begin{table}[t]
+\begin{table}[htbp]
 \centering
 \caption{Ablation Study of MK-FedSecure Components (Seed 42, Live OpenFHE).}
 \label{tab:abl}
-\scriptsize
+\small
 \begin{tabular}{@{}lcccc@{}}
 \toprule
-\textbf{Variant} & \textbf{PR-AUC} & \textbf{F1} & \textbf{Comm (MB)} & \textbf{HE (s)} \\
+\textbf{Variant} & \textbf{PR-AUC} & \textbf{Fraud F1} & \textbf{Upload (MB)} & \textbf{HE Time (s)} \\
 \midrule
-A. Full MK-FedSecure & \textbf{0.8090} & \textbf{0.8571} & 144.2 & 1.94 \\
+A. Full MK-FedSecure & 0.8090 & 0.8571 & 144.2 & 1.94 \\
 B. No Block Scheduling & 0.8085 & 0.8148 & 240.4 & 3.20 \\
 C. No Adaptive Weights & 0.8090 & 0.8571 & 144.2 & 1.93 \\
 D. No Proximal Term & 0.7836 & 0.8421 & 144.2 & 1.93 \\
 E. No Residual Blocks & 0.7857 & 0.8571 & 132.2 & 1.76 \\
 F. No SE Attention & 0.8084 & 0.8354 & 132.2 & 1.77 \\
 G. No Anomaly Branch & 0.8034 & 0.8462 & 132.2 & 1.77 \\
-H. With DP ($\sigma=0.02$) & 0.8040 & 0.7711 & 144.2 & 1.93 \\
+H. With DP ($\sigma = 0.02$) & 0.8040 & 0.7711 & 144.2 & 1.93 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\begin{figure}[t]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=\columnwidth]{fig16_ablation.pdf}
-  \caption{Ablation results comparing PR-AUC and fraud F1 across architectural and cryptographic variants.}
+  \includegraphics[width=0.95\textwidth]{fig16_ablation.png}
+  \caption{Ablation study comparing test PR-AUC and fraud-class F1 across architectural and cryptographic variants.}
   \label{fig:abl}
 \end{figure}
 
+\subsection{Security and Membership Inference Evaluation}
+Homomorphic encryption prevented direct update inspection by the honest-but-curious coordinator. Unlike plaintext FedAvg, where the coordinator observes raw client updates exactly (cosine similarity $= 1.0$), MK-FedSecure exposes only CKKS polynomial ciphertexts. An unauthorized single key share produced a decryption error of $10^{30}$, verifying complete decryption failure without the full share set.
+
+However, empirical membership inference results confirm an important boundary of homomorphic encryption. Figure~\ref{fig:mia} reports loss-threshold MIA AUC and advantage across 5,000 training members and 5,000 unseen test non-members. MK-FedSecure yielded an MIA AUC of $0.7034$ (advantage $0.4069$), compared with $0.6188$ for plaintext FedAvg. Thus, encryption secures \emph{in-transit and coordinator-observed updates}, yet it does not prevent inference against the decrypted global model. Naive Gaussian differential privacy (DP) noise ($\sigma = 0.02$ and $0.05$) shifted temporal loss calibration without reducing MIA AUC toward $0.50$, and $\sigma = 0.02$ lowered fraud F1 to $0.7711$.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{fig17_mia_evaluation.png}
+  \caption{Loss-threshold Membership Inference Attack (MIA) AUC and advantage across centralised and federated configurations.}
+  \label{fig:mia}
+\end{figure}
+
+\subsection{Client Scalability}
+Figure~\ref{fig:scale} evaluates cryptographic round latency and ciphertext upload volume as the number of participating institutions grows from $N = 2$ to $N = 12$. Threshold Multiparty CKKS scaled linearly: $55.8$~ms ($4.2$~MB) at $N = 2$, $108.3$~ms ($8.4$~MB) at $N = 4$, $161.2$~ms ($12.6$~MB) at $N = 6$, $213.3$~ms ($16.8$~MB) at $N = 8$, $268.1$~ms ($21.0$~MB) at $N = 10$, and $318.5$~ms ($25.2$~MB) at $N = 12$. This linear $O(N)$ behaviour avoids the quadratic ciphertext growth associated with dynamic-key multi-key HE schemes.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{fig18_client_scalability.png}
+  \caption{Linear scaling of Threshold Multiparty CKKS round latency and per-round ciphertext upload volume from $N = 2$ to $N = 12$ institutions.}
+  \label{fig:scale}
+\end{figure}
+
 \section{Financial and Economic Implications}
-MK-FedSecure supports practical cross-institution consortia across retail banks, card issuers, payment processors, and fintech lenders. Sub-second encrypted aggregation ($213$~ms for 8 banks) fits comfortably inside hourly or nightly fraud-model refresh windows. Distributed key custody satisfies regulator expectations by removing any single custodian capable of decrypting rival bank updates. Insurance providers and credit bureaus can adopt the same pattern for collaborative claims-fraud screening without pooling raw policyholder histories. Real-world deployment still requires hardware security modules for secret-share storage, authenticated TLS channels, and formal governance agreements defining decryption committee quorums.
+MK-FedSecure supports practical collaborative fraud analytics across retail banks, card issuers, payment processors, and fintech lenders. Sub-second encrypted aggregation ($213.3$~ms for eight banks) fits easily within hourly or nightly model-update schedules. Removing the single trusted key custodian aligns with institutional governance and reduces single-point compromise risk across competing firms. Similar architectures can support collaborative insurance claims screening and anti-money-laundering consortia without centralising raw customer records. Practical deployment will still require hardware security modules for key-share custody, mutually authenticated transport channels, and formal governance agreements governing decryption quorums.
 
 \section{Limitations and Future Work}
-First, our OpenFHE implementation uses Threshold Multiparty CKKS with an $N$-of-$N$ decryption chain; dynamic $(t,N)$ threshold reconstruction using Shamir secret sharing is needed to tolerate offline institutions during decryption. Second, the dataset contains anonymized PCA features from 2013 European card transactions; modern fraud involves graph patterns, device telemetry, and real-time concept drift. Third, encryption does not defend against Byzantine poisoning attacks; combining MK-CKKS with encrypted norm-based or median screening is a vital next step. Fourth, future work should integrate calibrated R\'enyi differential privacy with formal $(\varepsilon, \delta)$ accounting to mitigate global-model membership inference.
+Four limitations qualify these findings and motivate future work:
+\begin{enumerate}
+  \item \textbf{$N$-of-$N$ decryption chain:} The current OpenFHE engine requires all $N$ secret key shares to fuse a decryption. Future work should implement $(t, N)$ threshold reconstruction via Shamir secret sharing to tolerate offline institutions during decryption.
+  \item \textbf{Dataset scope:} The ULB dataset contains anonymized PCA-transformed European card transactions from 2013. Modern payment ecosystems involve merchant graphs, device telemetry, and rapid concept drift that require validation on newer datasets.
+  \item \textbf{Byzantine robustness:} Homomorphic encryption protects confidentiality but does not block poisoned model updates. Integrating encrypted norm checks or robust aggregation protocols remains an important extension.
+  \item \textbf{Formal record-level privacy:} Because HE does not mitigate global-model MIA, future research should integrate calibrated R\'enyi differential privacy with formal $(\varepsilon, \delta)$ accounting.
+\end{enumerate}
 
 \section{Conclusion}
-We presented \textbf{MK-FedSecure}, an executable privacy-preserving federated learning framework integrating the compact 25,731-parameter \textbf{AR-FIN} network with genuine \textbf{OpenFHE Threshold Multiparty CKKS} encryption at 128-bit classical security. Across 180,000 authentic, temporally split ULB transactions partitioned over eight non-IID banks, MK-FedSecure achieves $0.8167 \pm 0.0095$ PR-AUC, $0.9647$ ROC-AUC, and $0.8585$ fraud F1. It significantly improves PR-AUC over FedAvg and naive Threshold-MK-CKKS ($+0.0276$, $p=0.020$) while cutting ciphertext upload by $40.0\%$ and cryptographic runtime by $40.1\%$. All code, C++ OpenFHE source, tests, figures, and logs are publicly reproducible at \url{https://github.com/kohlirupesh19/mk-fedsecure-financial-analytics}.
+This study presented MK-FedSecure, a privacy-preserving federated learning framework integrating the compact AR-FIN deep neural network with executable OpenFHE Threshold Multiparty CKKS encryption at 128-bit classical security. Across 180,000 deduplicated, temporally split ULB transactions distributed among eight non-IID simulated institutions, MK-FedSecure achieved high fraud-detection accuracy while keeping raw records and secret key shares strictly local. Data-independent round-robin block scheduling with residual error feedback lowered ciphertext upload volume and cryptographic runtime by approximately $40\%$ relative to naive Threshold-MK-CKKS, while achieving linear $O(N)$ scaling up to twelve institutions. Our evaluation also documented clear security boundaries: encrypted aggregation blocks coordinator update inspection and unauthorized single-share decryption, but it does not eliminate global-model membership inference or poisoning risks. Complete source code, C++ OpenFHE backend, tests, experimental logs, and figures are publicly available for independent verification and extension.
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}
