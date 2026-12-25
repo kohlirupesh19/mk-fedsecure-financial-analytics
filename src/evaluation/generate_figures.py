@@ -95,14 +95,14 @@ def fig01_architecture() -> None:
     ax.set_xlim(0, 1); ax.set_ylim(0, 1); ax.axis("off")
     ax.text(0.5, 0.962, "MK-FedSecure: Six-Layer Privacy-Preserving Architecture", ha="center", fontsize=12.5, fontweight="bold", color=NAVY)
 
-    # Dashed ciphertext boundary with generous top label band
-    enc_zone = FancyBboxPatch((0.035, 0.340), 0.93, 0.292,
+    # Dashed ciphertext boundary with compact pill badge ending well left of x=0.50 arrow
+    enc_zone = FancyBboxPatch((0.035, 0.340), 0.93, 0.285,
                               boxstyle="round,pad=0.005,rounding_size=0.018",
                               facecolor="#F0FDFA", edgecolor=TEAL, linewidth=1.4, linestyle="--", zorder=1)
     ax.add_patch(enc_zone)
-    ax.text(0.055, 0.614, "CIPHERTEXT BOUNDARY  (HEStd_128_classic  |  OpenFHE Threshold Multiparty CKKS)",
-            ha="left", va="center", fontsize=7.6, fontweight="bold", color=TEAL, zorder=2,
-            bbox=dict(boxstyle="square,pad=0.15", facecolor="#F0FDFA", edgecolor="none"))
+    ax.text(0.055, 0.625, " CIPHERTEXT BOUNDARY (HEStd_128_classic) ",
+            ha="left", va="center", fontsize=6.7, fontweight="bold", color=TEAL, zorder=7,
+            bbox=dict(boxstyle="round,pad=0.18", facecolor="white", edgecolor=TEAL, linewidth=0.9))
 
     layers = [
         (0.805, 0.105, "Layer 6: Financial Intelligence & Monitoring", "Fraud Risk Scoring  |  PR-AUC / ROC-AUC  |  Institution-Level Alerting", LIGHT_INDIGO, INDIGO),
@@ -299,21 +299,23 @@ def fig07_end_to_end_pipeline() -> None:
 
 
 def fig08_convergence(fl_hist: dict) -> None:
-    fig, axes = plt.subplots(1, 2, figsize=(9.6, 3.9))
+    fig, axes = plt.subplots(1, 2, figsize=(9.6, 4.35))
     palette = {
         "FedAvg": SLATE, "FedProx": "#0284C7", "SCAFFOLD": "#6D28D9",
         "SecAgg": "#64748B", "SingleKey-CKKS": AMBER,
         "Threshold-MK-CKKS": TEAL, "MK-FedSecure": CRIMSON,
     }
+    handles, labels = [], []
     for label, h in fl_hist.items():
         lw = 2.4 if label == "MK-FedSecure" else 1.35
         ls = "-" if label in ("MK-FedSecure", "Threshold-MK-CKKS", "FedAvg") else "--"
-        axes[0].plot(h["round"], h["val_pr_auc"], label=label, color=palette.get(label, NAVY), linewidth=lw, linestyle=ls)
+        ln, = axes[0].plot(h["round"], h["val_pr_auc"], label=label, color=palette.get(label, NAVY), linewidth=lw, linestyle=ls)
         axes[1].plot(h["round"], h["val_f1"], label=label, color=palette.get(label, NAVY), linewidth=lw, linestyle=ls)
+        handles.append(ln); labels.append(label)
     axes[0].set_title("Validation PR-AUC Convergence"); axes[0].set_xlabel("Communication Round"); axes[0].set_ylabel("PR-AUC"); axes[0].grid(True)
     axes[1].set_title("Validation Fraud-Class F1 Convergence"); axes[1].set_xlabel("Communication Round"); axes[1].set_ylabel("Fraud F1-Score"); axes[1].grid(True)
-    axes[1].legend(fontsize=7.6, loc="lower right")
-    fig.tight_layout()
+    fig.legend(handles, labels, loc="lower center", ncol=4, fontsize=8.0, frameon=True, bbox_to_anchor=(0.5, -0.02))
+    fig.tight_layout(rect=[0, 0.10, 1, 1])
     save_fig(fig, "fig08_convergence")
 
 

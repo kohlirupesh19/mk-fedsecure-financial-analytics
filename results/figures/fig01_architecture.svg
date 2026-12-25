@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-25T17:28:59.763164</dc:date>
+    <dc:date>2026-12-25T17:30:52.626602</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -33,30 +33,19 @@ z
     <path d="M 32.91264 217.34532 
 L 517.16736 217.34532 
 Q 526.8096 217.34532 526.8096 211.657176 
-L 526.8096 127.599048 
-Q 526.8096 121.910904 517.16736 121.910904 
-L 32.91264 121.910904 
-Q 23.2704 121.910904 23.2704 127.599048 
+L 526.8096 129.811104 
+Q 526.8096 124.12296 517.16736 124.12296 
+L 32.91264 124.12296 
+Q 23.2704 124.12296 23.2704 129.811104 
 L 23.2704 211.657176 
 Q 23.2704 217.34532 32.91264 217.34532 
 z
-" clip-path="url(#p6d01a29b85)" style="fill: #f0fdfa; stroke-dasharray: 5.18,2.24; stroke-dashoffset: 0; stroke: #0f766e; stroke-width: 1.4; stroke-linejoin: miter"/>
+" clip-path="url(#p7dc7d0437e)" style="fill: #f0fdfa; stroke-dasharray: 5.18,2.24; stroke-dashoffset: 0; stroke: #0f766e; stroke-width: 1.4; stroke-linejoin: miter"/>
    </g>
    <g id="text_1">
-    <g id="patch_3">
-     <path d="M 35.5224 134.13601 
-L 401.772338 134.13601 
-L 401.772338 124.222166 
-L 35.5224 124.222166 
-z
-" style="fill: #f0fdfa"/>
-    </g>
-    <text style="font-weight: 700; font-size: 7.6px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: start; fill: #0f766e" x="36.6624" y="131.170229" transform="rotate(-0 36.6624 131.170229)">CIPHERTEXT BOUNDARY  (HEStd_128_classic  |  OpenFHE Threshold Multiparty CKKS)</text>
-   </g>
-   <g id="text_2">
     <text style="font-weight: 700; font-size: 12.5px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #1b365d" x="275.04" y="19.208304" transform="rotate(-0 275.04 19.208304)">MK-FedSecure: Six-Layer Privacy-Preserving Architecture</text>
    </g>
-   <g id="patch_4">
+   <g id="patch_3">
     <path d="M 53.26848 70.085592 
 L 496.81152 70.085592 
 Q 504.84672 70.085592 504.84672 65.345472 
@@ -67,9 +56,9 @@ Q 45.23328 34.376688 45.23328 39.116808
 L 45.23328 65.345472 
 Q 45.23328 70.085592 53.26848 70.085592 
 z
-" clip-path="url(#p6d01a29b85)" style="fill: #eef2ff; stroke: #3730a3; stroke-width: 1.3; stroke-linejoin: miter"/>
+" clip-path="url(#p7dc7d0437e)" style="fill: #eef2ff; stroke: #3730a3; stroke-width: 1.3; stroke-linejoin: miter"/>
    </g>
-   <g id="patch_5">
+   <g id="patch_4">
     <path d="M 53.26848 114.326712 
 L 496.81152 114.326712 
 Q 504.84672 114.326712 504.84672 109.586592 
@@ -80,9 +69,9 @@ Q 45.23328 79.565832 45.23328 84.305952
 L 45.23328 109.586592 
 Q 45.23328 114.326712 53.26848 114.326712 
 z
-" clip-path="url(#p6d01a29b85)" style="fill: #fffbeb; stroke: #b45309; stroke-width: 1.3; stroke-linejoin: miter"/>
+" clip-path="url(#p7dc7d0437e)" style="fill: #fffbeb; stroke: #b45309; stroke-width: 1.3; stroke-linejoin: miter"/>
    </g>
-   <g id="patch_6">
+   <g id="patch_5">
     <path d="M 53.26848 168.048072 
 L 496.81152 168.048072 
 Q 504.84672 168.048072 504.84672 163.307952 
@@ -93,9 +82,9 @@ Q 45.23328 135.499248 45.23328 140.239368
 L 45.23328 163.307952 
 Q 45.23328 168.048072 53.26848 168.048072 
 z
-" clip-path="url(#p6d01a29b85)" style="fill: #f0fdfa; stroke: #0f766e; stroke-width: 1.3; stroke-linejoin: miter"/>
+" clip-path="url(#p7dc7d0437e)" style="fill: #f0fdfa; stroke: #0f766e; stroke-width: 1.3; stroke-linejoin: miter"/>
    </g>
-   <g id="patch_7">
+   <g id="patch_6">
     <path d="M 53.26848 211.341168 
 L 496.81152 211.341168 
 Q 504.84672 211.341168 504.84672 206.601048 
@@ -106,9 +95,9 @@ Q 45.23328 178.792344 45.23328 183.532464
 L 45.23328 206.601048 
 Q 45.23328 211.341168 53.26848 211.341168 
 z
-" clip-path="url(#p6d01a29b85)" style="fill: #f0fdfa; stroke: #0f766e; stroke-width: 1.3; stroke-linejoin: miter"/>
+" clip-path="url(#p7dc7d0437e)" style="fill: #f0fdfa; stroke: #0f766e; stroke-width: 1.3; stroke-linejoin: miter"/>
    </g>
-   <g id="patch_8">
+   <g id="patch_7">
     <path d="M 53.26848 259.690392 
 L 496.81152 259.690392 
 Q 504.84672 259.690392 504.84672 254.950272 
@@ -119,9 +108,9 @@ Q 45.23328 224.929512 45.23328 229.669632
 L 45.23328 254.950272 
 Q 45.23328 259.690392 53.26848 259.690392 
 z
-" clip-path="url(#p6d01a29b85)" style="fill: #eff6ff; stroke: #1b365d; stroke-width: 1.3; stroke-linejoin: miter"/>
+" clip-path="url(#p7dc7d0437e)" style="fill: #eff6ff; stroke: #1b365d; stroke-width: 1.3; stroke-linejoin: miter"/>
    </g>
-   <g id="patch_9">
+   <g id="patch_8">
     <path d="M 53.26848 304.879536 
 L 496.81152 304.879536 
 Q 504.84672 304.879536 504.84672 300.139416 
@@ -132,101 +121,117 @@ Q 45.23328 270.118656 45.23328 274.858776
 L 45.23328 300.139416 
 Q 45.23328 304.879536 53.26848 304.879536 
 z
-" clip-path="url(#p6d01a29b85)" style="fill: #f1f5f9; stroke: #475569; stroke-width: 1.3; stroke-linejoin: miter"/>
+" clip-path="url(#p7dc7d0437e)" style="fill: #f1f5f9; stroke: #475569; stroke-width: 1.3; stroke-linejoin: miter"/>
    </g>
-   <g id="text_3">
+   <g id="text_2">
     <text style="font-size: 7.6px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #475569" x="275.04" y="318.878981" transform="rotate(-0 275.04 318.878981)">Solid borders: plaintext local or output domains   |   Dashed boundary: encrypted CKKS polynomial ring domain</text>
    </g>
-   <g id="text_4">
+   <g id="text_3">
     <text style="font-weight: 700; font-size: 8.9px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #0f172a" x="275.04" y="49.566276" transform="rotate(-0 275.04 49.566276)">Layer 6: Financial Intelligence &amp; Monitoring</text>
    </g>
-   <g id="text_5">
+   <g id="text_4">
     <text style="font-size: 7.3px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #334155" x="275.04" y="60.796105" transform="rotate(-0 275.04 60.796105)">Fraud Risk Scoring  |  PR-AUC / ROC-AUC  |  Institution-Level Alerting</text>
    </g>
-   <g id="text_6">
+   <g id="text_5">
     <text style="font-weight: 700; font-size: 8.9px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #0f172a" x="275.04" y="94.423611" transform="rotate(-0 275.04 94.423611)">Layer 5: Adaptive Privacy &amp; Communication Optimisation</text>
    </g>
-   <g id="text_7">
+   <g id="text_6">
     <text style="font-size: 7.3px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #334155" x="275.04" y="105.321632" transform="rotate(-0 275.04 105.321632)">Round-Robin Block Scheduling (50%)  |  Residual Error Feedback  |  Drift-Aware Weighting</text>
    </g>
-   <g id="text_8">
+   <g id="text_7">
     <text style="font-weight: 700; font-size: 8.9px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #0f172a" x="275.04" y="149.582808" transform="rotate(-0 275.04 149.582808)">Layer 4: Privacy-Preserving Federated Aggregation</text>
    </g>
-   <g id="text_9">
+   <g id="text_8">
     <text style="font-size: 7.3px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #334155" x="275.04" y="159.69064" transform="rotate(-0 275.04 159.69064)">Honest-but-Curious Coordinator: EvalMult(pt_w) + EvalAdd on Ciphertexts (No Secret Key)</text>
    </g>
-   <g id="text_10">
+   <g id="text_9">
     <text style="font-weight: 700; font-size: 8.9px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #0f172a" x="275.04" y="192.875904" transform="rotate(-0 275.04 192.875904)">Layer 3: Threshold Multiparty CKKS Layer</text>
    </g>
-   <g id="text_11">
+   <g id="text_10">
     <text style="font-size: 7.3px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #334155" x="275.04" y="202.999705" transform="rotate(-0 275.04 202.999705)">Interactive MultipartyKeyGen (sk_1..sk_N)  |  Joint pk  |  DecryptLead / Main / Fusion</text>
    </g>
-   <g id="text_12">
+   <g id="text_11">
     <text style="font-weight: 700; font-size: 8.9px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #0f172a" x="275.04" y="239.787291" transform="rotate(-0 275.04 239.787291)">Layer 2: AR-FIN Local Feature Encoder (Plaintext)</text>
    </g>
-   <g id="text_13">
+   <g id="text_12">
     <text style="font-size: 7.3px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #334155" x="275.04" y="250.770859" transform="rotate(-0 275.04 250.770859)">Embedding  →  2× Residual Blocks  →  SE Attention  →  Anomaly Branch  →  Focal Head (25,731 params)</text>
    </g>
-   <g id="text_14">
+   <g id="text_13">
     <text style="font-weight: 700; font-size: 8.9px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #0f172a" x="275.04" y="284.976435" transform="rotate(-0 275.04 284.976435)">Layer 1: Distributed Financial Data Layer (Local Only)</text>
    </g>
-   <g id="text_15">
+   <g id="text_14">
     <text style="font-size: 7.3px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #334155" x="275.04" y="295.874456" transform="rotate(-0 275.04 295.874456)">N = 8 Institutions  |  180,000 ULB Card Transactions  |  Non-IID Dirichlet α = 0.5  |  Raw Data Stays Local</text>
    </g>
-   <g id="patch_10">
+   <g id="patch_9">
     <path d="M 275.04 270.118656 
 Q 275.04 264.904524 275.04 261.311541 
-" clip-path="url(#p6d01a29b85)" style="fill: none; stroke: #1b365d; stroke-width: 1.45; stroke-linecap: round"/>
+" clip-path="url(#p7dc7d0437e)" style="fill: none; stroke: #1b365d; stroke-width: 1.45; stroke-linecap: round"/>
     <path d="M 272.84 265.711541 
 L 275.04 261.311541 
 L 277.24 265.711541 
 z
-" clip-path="url(#p6d01a29b85)" style="fill: #1b365d; stroke: #1b365d; stroke-width: 1.45; stroke-linecap: round"/>
+" clip-path="url(#p7dc7d0437e)" style="fill: #1b365d; stroke: #1b365d; stroke-width: 1.45; stroke-linecap: round"/>
    </g>
-   <g id="patch_11">
+   <g id="patch_10">
     <path d="M 275.04 224.929512 
 Q 275.04 218.13534 275.04 212.962317 
-" clip-path="url(#p6d01a29b85)" style="fill: none; stroke: #1b365d; stroke-width: 1.45; stroke-linecap: round"/>
+" clip-path="url(#p7dc7d0437e)" style="fill: none; stroke: #1b365d; stroke-width: 1.45; stroke-linecap: round"/>
     <path d="M 272.84 217.362317 
 L 275.04 212.962317 
 L 277.24 217.362317 
 z
-" clip-path="url(#p6d01a29b85)" style="fill: #1b365d; stroke: #1b365d; stroke-width: 1.45; stroke-linecap: round"/>
+" clip-path="url(#p7dc7d0437e)" style="fill: #1b365d; stroke: #1b365d; stroke-width: 1.45; stroke-linecap: round"/>
    </g>
-   <g id="patch_12">
+   <g id="patch_11">
     <path d="M 275.04 178.792344 
 Q 275.04 173.420208 275.04 169.669221 
-" clip-path="url(#p6d01a29b85)" style="fill: none; stroke: #1b365d; stroke-width: 1.45; stroke-linecap: round"/>
+" clip-path="url(#p7dc7d0437e)" style="fill: none; stroke: #1b365d; stroke-width: 1.45; stroke-linecap: round"/>
     <path d="M 272.84 174.069221 
 L 275.04 169.669221 
 L 277.24 174.069221 
 z
-" clip-path="url(#p6d01a29b85)" style="fill: #1b365d; stroke: #1b365d; stroke-width: 1.45; stroke-linecap: round"/>
+" clip-path="url(#p7dc7d0437e)" style="fill: #1b365d; stroke: #1b365d; stroke-width: 1.45; stroke-linecap: round"/>
    </g>
-   <g id="patch_13">
+   <g id="patch_12">
     <path d="M 275.04 135.499248 
 Q 275.04 124.91298 275.04 115.947861 
-" clip-path="url(#p6d01a29b85)" style="fill: none; stroke: #1b365d; stroke-width: 1.45; stroke-linecap: round"/>
+" clip-path="url(#p7dc7d0437e)" style="fill: none; stroke: #1b365d; stroke-width: 1.45; stroke-linecap: round"/>
     <path d="M 272.84 120.347861 
 L 275.04 115.947861 
 L 277.24 120.347861 
 z
-" clip-path="url(#p6d01a29b85)" style="fill: #1b365d; stroke: #1b365d; stroke-width: 1.45; stroke-linecap: round"/>
+" clip-path="url(#p7dc7d0437e)" style="fill: #1b365d; stroke: #1b365d; stroke-width: 1.45; stroke-linecap: round"/>
    </g>
-   <g id="patch_14">
+   <g id="patch_13">
     <path d="M 275.04 79.565832 
 Q 275.04 74.825712 275.04 71.706741 
-" clip-path="url(#p6d01a29b85)" style="fill: none; stroke: #1b365d; stroke-width: 1.45; stroke-linecap: round"/>
+" clip-path="url(#p7dc7d0437e)" style="fill: none; stroke: #1b365d; stroke-width: 1.45; stroke-linecap: round"/>
     <path d="M 272.84 76.106741 
 L 275.04 71.706741 
 L 277.24 76.106741 
 z
-" clip-path="url(#p6d01a29b85)" style="fill: #1b365d; stroke: #1b365d; stroke-width: 1.45; stroke-linecap: round"/>
+" clip-path="url(#p7dc7d0437e)" style="fill: #1b365d; stroke: #1b365d; stroke-width: 1.45; stroke-linecap: round"/>
+   </g>
+   <g id="text_15">
+    <g id="patch_14">
+     <path d="M 36.6624 130.259262 
+L 209.330822 130.259262 
+Q 210.536822 130.259262 210.536822 129.053262 
+L 210.536822 122.352738 
+Q 210.536822 121.146738 209.330822 121.146738 
+L 36.6624 121.146738 
+Q 35.4564 121.146738 35.4564 122.352738 
+L 35.4564 129.053262 
+Q 35.4564 130.259262 36.6624 130.259262 
+z
+" style="fill: #ffffff; stroke: #0f766e; stroke-width: 0.9; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-weight: 700; font-size: 6.7px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: start; fill: #0f766e" x="36.6624" y="127.443691" transform="rotate(-0 36.6624 127.443691)"> CIPHERTEXT BOUNDARY (HEStd_128_classic) </text>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="p6d01a29b85">
+  <clipPath id="p7dc7d0437e">
    <rect x="7.2" y="7.2" width="535.68" height="316.008"/>
   </clipPath>
  </defs>
